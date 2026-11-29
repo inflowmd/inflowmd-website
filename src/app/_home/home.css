@@ -1035,6 +1035,10 @@
 .ifx:not([data-theme="light"]) .ng-grad{background-image:linear-gradient(90deg,#6FA6FF 0%,#B8D4FF 25%,#84B83B 55%,#C9F08F 70%,#6FA6FF 100%)}
 }
 .ifx[data-theme="dark"] .ng-grad{background-image:linear-gradient(90deg,#6FA6FF 0%,#B8D4FF 25%,#84B83B 55%,#C9F08F 70%,#6FA6FF 100%)}
+/* "interactive experience" headline accent: gradient sweep plus a soft breathing glow (paint only, no layout change) */
+.ifx .ix-grad{animation:ifx-ahShine 6s linear infinite,ifx-ixGlow 3.6s ease-in-out infinite alternate}
+@keyframes ifx-ixGlow{from{filter:drop-shadow(0 0 0 rgba(91,155,255,0))}to{filter:drop-shadow(0 4px 16px rgba(91,155,255,.38))}}
+@media (prefers-reduced-motion:reduce){.ifx .ng-grad,.ifx .ix-grad{animation:none}}
 .ifx .pk{position:relative;color:#fff;padding:clamp(56px,7vw,110px) 0 clamp(64px,8vw,120px);
   background:radial-gradient(55% 60% at 85% 0%,rgba(110,58,43,.85),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(184,110,85,.4),transparent 70%),#1E110D}
 .ifx .pk-in{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,88px);display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
