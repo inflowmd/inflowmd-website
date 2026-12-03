@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Outfit, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
@@ -99,6 +100,14 @@ export default function RootLayout({
             allocate the widget runtime + pending iframe for nothing,
             which contributed to OOM crashes ("A problem repeatedly
             occurred"). It's now loaded inside GetStartedClient.tsx. */}
+        {/* Site-wide webchat widget (vendor snippet, loaded after the page
+            is interactive so it never competes with LCP). */}
+        <Script
+          id="webchat-widget"
+          src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
+          data-widget-id="d7fbea81-ef51-11f1-87b4-4ae5bc9ab5a2"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
