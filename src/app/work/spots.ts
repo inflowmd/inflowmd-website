@@ -1,0 +1,27 @@
+// Client Spotlights: what clients said to us about the work, shown on /work
+// (with a screenshot of the site) and on the homepage (quote only). A quote
+// with approved: false shows on preview deployments only, never on
+// production, until the client agrees to have it published.
+export type Spot = {
+  slug: string;
+  name: string;
+  practice: string;
+  quote: string;
+  head?: string;
+  initials: string;
+  shot: string;
+  url: string;
+  label: string;
+  approved: boolean;
+};
+
+export const SPOTS: Spot[] = [
+  { slug: "carter", name: "Dr. Sarah Carter", practice: "iAesthetic Med Spa · Erie, PA", quote: "Working with inFlow is easily one of the best decisions I've made in growing my business.", head: "/work/spot-carter.webp", initials: "SC", shot: "/work/spot-iaesthetic-next.webp", url: "https://iaesthetic.vercel.app/", label: "iaesthetic.vercel.app", approved: true },
+  { slug: "edwards", name: "Robert Edwards, DO", practice: "Center for Vein Care · Columbus, GA", quote: "I appreciate you so much for what you do for me!", head: "/work/spot-edwards.webp", initials: "RE", shot: "/work/cvcs-d.webp", url: "https://centerforveincareandsurgery.com/", label: "centerforveincareandsurgery.com", approved: false },
+  { slug: "mcbride", name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "Looks great", head: "/work/spot-mcbride.webp", initials: "PM", shot: "/work/spot-bluffs-home.webp", url: "https://thebluffs.com/", label: "thebluffs.com", approved: false },
+];
+
+export const shownSpots = () => SPOTS.filter((s) => s.approved || process.env.VERCEL_ENV !== "production");
+
+export const escSpot = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

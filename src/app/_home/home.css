@@ -1371,3 +1371,23 @@
 /* site shell: the site's fixed 64px navbar sits above this page */
 .ifx{padding-top:var(--nav-h);flex:1 0 auto;overflow-x:clip}
 .ifx main [id]{scroll-margin-top:var(--nav-h)}
+
+/* Client Spotlights: client photo and quote, each linking to its project on /work */
+.ifx .cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(36px,4vw,56px)}
+.ifx .cs-card{position:relative;display:flex;flex-direction:column;gap:28px;padding:34px 30px 28px;border-radius:28px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.ifx .cs-card::before{content:"";position:absolute;inset:auto -30% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--blue-soft),transparent);pointer-events:none}
+.ifx .cs-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.ifx .cs-mark{font:400 96px/.6 var(--font-instrument),"Instrument Serif",Georgia,serif;color:var(--blue);height:40px}
+.ifx .cs-card blockquote{flex:1;margin:0;font:400 clamp(26px,2.3vw,32px)/1.18 var(--font-instrument),"Instrument Serif",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.ifx .cs-who{display:flex;align-items:center;gap:14px}
+.ifx .cs-av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
+.ifx .cs-ini{display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:600;font-size:19px}
+.ifx .cs-id{display:grid;gap:3px;min-width:0}
+.ifx .cs-nm{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.ifx .cs-pr{font-size:14px;color:var(--ink-2)}
+.ifx .cs-go{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--blue);padding-top:20px;border-top:1px solid var(--line)}
+.ifx .cs-go svg,.ifx .cs-all svg{width:14px;height:14px}
+.ifx .cs-card:hover .cs-go svg{transform:translateX(3px)}
+.ifx .cs-go svg{transition:transform .3s}
+.ifx .cs-all{margin-top:28px}
+@media (max-width:980px){.ifx .cs-grid{grid-template-columns:minmax(0,1fr);max-width:620px}}

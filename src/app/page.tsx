@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import HomeEngine from "./_home/HomeEngine";
 import { MARKUP } from "./_home/markup";
+import { spotlightsSection } from "./_home/spotlights";
 import "./_home/home.css";
 
 // Self-hosted (OFL) so the build never depends on fetching these from Google.
@@ -36,6 +37,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.inflowmd.com" },
 };
 
+// Client Spotlights sit between "What we build" and the free audit.
+const AUDIT = '<section class="sec tinted" id="audit">';
+const HOME_HTML = MARKUP.includes(AUDIT) ? MARKUP.replace(AUDIT, spotlightsSection() + AUDIT) : MARKUP;
+
 export default function Home() {
   return (
     <>
@@ -43,7 +48,7 @@ export default function Home() {
       <Navbar />
       <div
         className={`ifx ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
-        dangerouslySetInnerHTML={{ __html: MARKUP }}
+        dangerouslySetInnerHTML={{ __html: HOME_HTML }}
       />
       <HomeEngine />
       <Footer />

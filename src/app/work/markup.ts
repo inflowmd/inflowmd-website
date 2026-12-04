@@ -1,28 +1,19 @@
 // /work page markup, ported from the approved portfolio concept. engine.ts
 // adds pointer tilt and the case view on top of this server-rendered HTML.
 import { ARROW, CLIENTS, REVIEWS_READ, desk, duo, esc, perfChips, phone, type Client } from "./data";
+import { shownSpots, type Spot } from "./spots";
 
 const by = Object.fromEntries(CLIENTS.map((c) => [c.id, c])) as Record<string, Client>;
 const total = CLIENTS.reduce((n, c) => n + c.count, 0).toLocaleString("en-US");
 const spot = by.veinity;
 
-// Client Spotlights: what clients said to us about the work. A quote with
-// approved: false shows on preview deployments only, never on production,
-// until the client agrees to have it published.
-type Spot = { name: string; practice: string; quote: string; head?: string; initials: string; shot: string; url: string; label: string; approved: boolean };
-const SPOTS: Spot[] = [
-  { name: "Dr. Sarah Carter", practice: "iAesthetic Med Spa · Erie, PA", quote: "Working with inFlow is easily one of the best decisions I've made in growing my business.", head: "/work/spot-carter.webp", initials: "SC", shot: "/work/spot-iaesthetic-next.webp", url: "https://iaesthetic.vercel.app/", label: "iaesthetic.vercel.app", approved: true },
-  { name: "Robert Edwards, DO", practice: "Center for Vein Care · Columbus, GA", quote: "I appreciate you so much for what you do for me!", head: "/work/spot-edwards.webp", initials: "RE", shot: "/work/cvcs-d.webp", url: "https://centerforveincareandsurgery.com/", label: "centerforveincareandsurgery.com", approved: false },
-  { name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "Looks great", head: "/work/spot-mcbride.webp", initials: "PM", shot: "/work/spot-bluffs-home.webp", url: "https://thebluffs.com/", label: "thebluffs.com", approved: false },
-];
-const showSpot = (s: Spot) => s.approved || process.env.VERCEL_ENV !== "production";
-const spotCard = (s: Spot) => `<article class="sc">
+const spotCard = (s: Spot) => `<article class="sc" id="spot-${s.slug}">
   <a class="shot" href="${s.url}" target="_blank" rel="noopener" aria-label="Open ${esc(s.label)} in a new tab"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(s.label)}</span></span><img src="${s.shot}" alt="${esc(s.label)}, built by InflowMD" loading="lazy" decoding="async" width="1280" height="800"></a>
   <div class="who">${s.head ? `<img class="av" src="${s.head}" alt="${esc(s.name)}" width="56" height="56" loading="lazy">` : `<span class="av ini" aria-hidden="true">${esc(s.initials)}</span>`}<div><div class="nm">${esc(s.name)}</div><div class="pr">${esc(s.practice)}</div></div></div>
   <blockquote>“${esc(s.quote)}”</blockquote>
   <a class="visit" href="${s.url}" target="_blank" rel="noopener">Visit website ↗</a>
 </article>`;
-const spots = SPOTS.filter(showSpot);
+const spots = shownSpots();
 
 const tile = (c: Client) => `<button type="button" class="card${c.wide ? " wide" : ""}" data-open="${c.id}" style="--c:${c.c};--t:${c.t}">
   <span class="stage"><span class="rig duo">${duo(c, true, false)}</span></span>
@@ -50,8 +41,14 @@ export const MARKUP = `<main class="wk">
   </div>
 </section>
 
+${spots.length ? `<section class="sec wrap" id="client-spotlights">
+  <div class="eyebrow">Client Spotlights</div>
+  <h2>In our clients' own words.</h2>
+  <div class="scs">${spots.map(spotCard).join("")}</div>
+</section>` : ""}
+
 <section class="sec wrap" id="spotlight">
-  <div class="eyebrow">Client spotlight</div>
+  <div class="eyebrow">Patient spotlight</div>
   <h2>A patient picked this clinic for its website.</h2>
   <div class="spot">
     <div>
@@ -72,11 +69,6 @@ export const MARKUP = `<main class="wk">
   <p class="sub">Vein, dermatology and aesthetics practices across five states. Open any one for the full build and what patients say.</p>
   <div class="bento">${CLIENTS.filter((c) => c.id !== spot.id).map(tile).join("")}</div>
 </section>
-${spots.length ? `<section class="sec wrap" id="client-spotlights">
-  <div class="eyebrow">Client Spotlights</div>
-  <h2>In our clients' own words.</h2>
-  <div class="scs">${spots.map(spotCard).join("")}</div>
-</section>` : ""}
 <section class="wrap">
   <div class="cta">
     <div><h2>Let's build your practice's next site.</h2><p>Start with a free audit of the site you have now.</p></div>
