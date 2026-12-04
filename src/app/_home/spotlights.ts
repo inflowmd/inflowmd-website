@@ -19,7 +19,7 @@ export function spotlightsSection(): string {
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Client Spotlights</div>
-      <h2 id="cs-title">In our clients' own words.</h2>
+      <h2 id="cs-title">In our clients’ own words.</h2>
     </div>
     <div class="cs-grid">${spots.map(card).join("")}</div>
     <a class="btn btn-quiet cs-all" href="/work">See all our work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>

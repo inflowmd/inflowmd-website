@@ -43,7 +43,7 @@ export const MARKUP = `<main class="wk">
 
 ${spots.length ? `<section class="sec wrap" id="client-spotlights">
   <div class="eyebrow">Client Spotlights</div>
-  <h2>In our clients' own words.</h2>
+  <h2>In our clients’ own words.</h2>
   <div class="scs">${spots.map(spotCard).join("")}</div>
 </section>` : ""}
 
