@@ -20,11 +20,11 @@ export const MARKUP = `<main class="wk">
     <div>
       <span class="pill"><b></b>Selected work · live practice sites</span>
       <h1>Our work, rated by <em class="grad">their patients.</em></h1>
-      <p class="lead">${CLIENTS.length === 6 ? "Six" : CLIENTS.length} sites we designed and built, each for a practice rated 4.9 or higher on Google. Tap any build to see it up close.</p>
+      <p class="lead">A selection of the practice sites we’ve designed and built, each rated 4.9 or higher on Google. Tap any build to see it up close.</p>
       <div class="facts">
-        <div><strong>${CLIENTS.length}</strong>live practice sites</div>
         <div><strong>${total}</strong>Google reviews</div>
         <div><strong>4.9+</strong>every practice</div>
+        <div><strong>5</strong>states</div>
       </div>
     </div>
     <div class="stage hstage tilt"><div class="rig">${desk(by.dsca, "f1") + desk(by.mela, "f2") + desk(by.vs, "f3") + phone(by.cvc, "f4")}</div><span class="hint">Tap a site to open it</span></div>
