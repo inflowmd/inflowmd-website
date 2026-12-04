@@ -1,7 +1,7 @@
 // /work interactions: pointer tilt on the 3D frames (mouse only, off under
 // reduced motion) and the full-screen case view with hash routing.
 // Every listener is tracked so the returned cleanup removes all of it.
-import { ARROW, CLIENTS, REVIEWS_READ, duo, esc } from "./data";
+import { ARROW, CLIENTS, REVIEWS_READ, duo, esc, perfBlock } from "./data";
 
 const CHECK =
   '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#84B83B"/><path d="M5.6 9.2 8 11.4l4.4-4.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -61,6 +61,7 @@ export function startWork(): () => void {
       <a class="btn" href="https://${c.domain}" target="_blank" rel="noopener">Visit ${esc(c.domain)} ↗</a></div>
     <div class="stage cstage tilt"><div class="rig duo">${duo(c, false, false)}</div></div>
   </div></header>
+  ${perfBlock(c)}
   <div class="wrap"><div class="cbody">
     <div><h3>What we built</h3><ul class="built">${c.built.map((b) => `<li>${CHECK}<span>${esc(b)}</span></li>`).join("")}</ul></div>
     <div><h3>What patients say</h3>${c.rev

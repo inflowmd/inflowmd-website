@@ -1,6 +1,6 @@
 // /work page markup, ported from the approved portfolio concept. engine.ts
 // adds pointer tilt and the case view on top of this server-rendered HTML.
-import { ARROW, CLIENTS, REVIEWS_READ, desk, duo, esc, phone, type Client } from "./data";
+import { ARROW, CLIENTS, REVIEWS_READ, desk, duo, esc, perfChips, phone, type Client } from "./data";
 
 const by = Object.fromEntries(CLIENTS.map((c) => [c.id, c])) as Record<string, Client>;
 const total = CLIENTS.reduce((n, c) => n + c.count, 0).toLocaleString("en-US");
@@ -10,6 +10,7 @@ const tile = (c: Client) => `<button type="button" class="card${c.wide ? " wide"
   <span class="stage"><span class="rig duo">${duo(c, true, false)}</span></span>
   <span class="ct">${esc(c.name)}</span><span class="meta">${esc(c.place)} · ${esc(c.kind)}</span>
   <span class="q">“…${esc(c.pull ?? "")}”</span>
+  ${perfChips(c)}
   <span class="foot"><span class="rate"><span class="stars" aria-hidden="true">★</span><strong>${c.rating}</strong>${c.count} Google reviews</span><span class="go">${ARROW}</span></span>
 </button>`;
 
@@ -24,7 +25,7 @@ export const MARKUP = `<main class="wk">
       <div class="facts">
         <div><strong>${total}</strong>Google reviews</div>
         <div><strong>4.9+</strong>every practice</div>
-        <div><strong>5</strong>states</div>
+        <div><strong>100</strong>Google SEO score, every site</div>
       </div>
     </div>
     <div class="stage hstage tilt"><div class="rig">${desk(by.dsca, "f1") + desk(by.mela, "f2") + desk(by.vs, "f3") + phone(by.cvc, "f4")}</div><span class="hint">Tap a site to open it</span></div>
