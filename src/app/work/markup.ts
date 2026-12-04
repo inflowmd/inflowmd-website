@@ -11,9 +11,9 @@ const spot = by.veinity;
 // until the client agrees to have it published.
 type Spot = { name: string; practice: string; quote: string; head?: string; initials: string; shot: string; url: string; label: string; approved: boolean };
 const SPOTS: Spot[] = [
-  { name: "Dr. Sarah Carter", practice: "iAesthetic Med Spa · Erie, PA", quote: "Working with inFlow is easily one of the best decisions I've made in growing my business.", head: "/work/spot-carter.webp", initials: "SC", shot: "/work/spot-iaesthetic.webp", url: "https://iaestheticspa.com/", label: "iaestheticspa.com", approved: true },
+  { name: "Dr. Sarah Carter", practice: "iAesthetic Med Spa · Erie, PA", quote: "Working with inFlow is easily one of the best decisions I've made in growing my business.", head: "/work/spot-carter.webp", initials: "SC", shot: "/work/spot-iaesthetic-next.webp", url: "https://iaesthetic.vercel.app/", label: "iaesthetic.vercel.app", approved: true },
   { name: "Robert Edwards, DO", practice: "Center for Vein Care · Columbus, GA", quote: "I appreciate you so much for what you do for me!", head: "/work/spot-edwards.webp", initials: "RE", shot: "/work/cvcs-d.webp", url: "https://centerforveincareandsurgery.com/", label: "centerforveincareandsurgery.com", approved: false },
-  { name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "Looks great", initials: "PM", shot: "/work/spot-bluffs.webp", url: "https://thebluffs.com/massage-services", label: "thebluffs.com/massage-services", approved: false },
+  { name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "Looks great", head: "/work/spot-mcbride.webp", initials: "PM", shot: "/work/spot-bluffs-home.webp", url: "https://thebluffs.com/", label: "thebluffs.com", approved: false },
 ];
 const showSpot = (s: Spot) => s.approved || process.env.VERCEL_ENV !== "production";
 const spotCard = (s: Spot) => `<article class="sc">
