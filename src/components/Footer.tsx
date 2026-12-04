@@ -13,7 +13,7 @@ const solutionLinks = [
 
 const companyLinks = [
   { label: "How It Works", href: "/#services" },
-  { label: "Results", href: "/#audit" },
+  { label: "Results", href: "/work" },
   { label: "Growth Plans", href: "/pricing" },
   { label: "Free Audit", href: "/get-started" },
 ];

@@ -1,0 +1,71 @@
+// /work page markup, ported from the approved portfolio concept. engine.ts
+// adds pointer tilt and the case view on top of this server-rendered HTML.
+import { ARROW, CLIENTS, REVIEWS_READ, desk, duo, esc, phone, type Client } from "./data";
+
+const by = Object.fromEntries(CLIENTS.map((c) => [c.id, c])) as Record<string, Client>;
+const total = CLIENTS.reduce((n, c) => n + c.count, 0).toLocaleString("en-US");
+const spot = by.veinity;
+
+const tile = (c: Client) => `<button type="button" class="card${c.wide ? " wide" : ""}" data-open="${c.id}" style="--c:${c.c};--t:${c.t}">
+  <span class="stage"><span class="rig duo">${duo(c, true, false)}</span></span>
+  <span class="ct">${esc(c.name)}</span><span class="meta">${esc(c.place)} · ${esc(c.kind)}</span>
+  <span class="q">“…${esc(c.pull ?? "")}”</span>
+  <span class="foot"><span class="rate"><span class="stars" aria-hidden="true">★</span><strong>${c.rating}</strong>${c.count} Google reviews</span><span class="go">${ARROW}</span></span>
+</button>`;
+
+export const MARKUP = `<main class="wk">
+<section class="hero wrap">
+  <div class="box">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <span class="pill"><b></b>Selected work · live practice sites</span>
+      <h1>Our work, rated by <em class="grad">their patients.</em></h1>
+      <p class="lead">${CLIENTS.length === 6 ? "Six" : CLIENTS.length} sites we designed and built, each for a practice rated 4.9 or higher on Google. Tap any build to see it up close.</p>
+      <div class="facts">
+        <div><strong>${CLIENTS.length}</strong>live practice sites</div>
+        <div><strong>${total}</strong>Google reviews</div>
+        <div><strong>4.9+</strong>every practice</div>
+      </div>
+    </div>
+    <div class="stage hstage tilt"><div class="rig">${desk(by.dsca, "f1") + desk(by.mela, "f2") + desk(by.vs, "f3") + phone(by.cvc, "f4")}</div><span class="hint">Tap a site to open it</span></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="spotlight">
+  <div class="eyebrow">Client spotlight</div>
+  <h2>A patient picked this clinic for its website.</h2>
+  <div class="spot">
+    <div>
+      <div class="k">${esc(spot.name)}</div>
+      <h3>Boutique vein care, built to feel like one.</h3>
+      <div class="meta">${esc(spot.place)} · ${esc(spot.doc)} · ${esc(spot.kind)}</div>
+      <blockquote class="big">“I chose this office based on the glowing reviews, Dr Walker's impeccable background, <mark>the general vibe I got from looking at the website</mark> vs other vein treatment centers, and the fact that the office is focused on vein care and not a bunch of random cosmetic treatments. I'm sure I made the right choice.”</blockquote>
+      <div class="who"><span class="stars" role="img" aria-label="5 stars">★★★★★</span>Tanya D. · Google review</div>
+      <div class="row"><button class="btn" data-open="veinity" type="button">Open the case study</button><a class="btn ghost" href="https://${spot.domain}" target="_blank" rel="noopener">${esc(spot.domain)} ↗</a></div>
+    </div>
+    <div class="stage sstage tilt"><div class="rig duo">${duo(spot, true)}</div></div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <div class="eyebrow">More work</div>
+  <h2>Every build, a different practice.</h2>
+  <p class="sub">Vein, dermatology and aesthetics practices across five states. Open any one for the full build and what patients say.</p>
+  <div class="bento">${CLIENTS.filter((c) => c.id !== spot.id).map(tile).join("")}</div>
+  <div class="cta">
+    <div><h2>Let's build your practice's next site.</h2><p>Start with a free audit of the site you have now.</p></div>
+    <a class="btn" href="/audit">Get your free site audit</a>
+  </div>
+  <p class="note">Ratings and reviews read from each practice's Google listing on ${REVIEWS_READ}. Patient words are quoted exactly; an ellipsis marks a cut.</p>
+</section>
+</main>
+
+<div class="case" id="wkCase" hidden role="dialog" aria-modal="true" aria-labelledby="wkCaseName">
+  <div class="ctop"><div class="wrap">
+    <button class="ib close" type="button" data-case="close">← <span>All work</span></button>
+    <span class="count" data-case="count"></span>
+    <button class="ib" type="button" data-case="prev" aria-label="Previous client">‹ <span>Prev</span></button>
+    <button class="ib" type="button" data-case="next" aria-label="Next client"><span>Next</span> ›</button>
+  </div></div>
+  <div data-case="body"></div>
+</div>`;

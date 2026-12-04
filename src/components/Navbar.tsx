@@ -56,7 +56,7 @@ export default function Navbar() {
             How It Works
           </a>
           <a
-            href="/#audit"
+            href="/work"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
           >
             Results
@@ -122,7 +122,7 @@ export default function Navbar() {
                 How It Works
               </a>
               <a
-                href="/#audit"
+                href="/work"
                 onClick={() => setMobileOpen(false)}
                 className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
               >
