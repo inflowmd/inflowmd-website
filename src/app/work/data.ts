@@ -243,7 +243,7 @@ const RING_C = 2 * Math.PI * RING_R;
 export const ring = (score: number, label: string) => {
   const tone = score >= 90 ? "#0CCE6B" : score >= 50 ? "#FFA400" : "#FF4E42";
   const dash = ((score / 100) * RING_C).toFixed(1);
-  return `<div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${RING_R}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="6"/><circle cx="32" cy="32" r="${RING_R}" fill="none" stroke="${tone}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash} ${RING_C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg><strong>${score}</strong><span>${esc(label)}</span></div>`;
+  return `<div class="score"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${RING_R}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="6"/><circle cx="32" cy="32" r="${RING_R}" fill="none" stroke="${tone}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash} ${RING_C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg><strong>${score}</strong><span>${esc(label)}</span></div>`;
 };
 
 /** The "How it performs" block in a case view. Renders only what was measured. */
