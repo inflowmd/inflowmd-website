@@ -7,6 +7,8 @@ export type Spot = {
   name: string;
   practice: string;
   quote: string;
+  // Shorter, unaltered cut of the quote for the homepage card, if the full one is too long there.
+  excerpt?: string;
   head?: string;
   initials: string;
   shot: string;
@@ -17,8 +19,8 @@ export type Spot = {
 
 export const SPOTS: Spot[] = [
   { slug: "carter", name: "Dr. Sarah Carter", practice: "iAesthetic Med Spa · Erie, PA", quote: "Working with inFlow is easily one of the best decisions I've made in growing my business.", head: "/work/spot-carter.webp", initials: "SC", shot: "/work/spot-iaesthetic-next.webp", url: "https://iaesthetic.vercel.app/", label: "iaesthetic.vercel.app", approved: true },
-  { slug: "edwards", name: "Robert Edwards, DO", practice: "Center for Vein Care · Columbus, GA", quote: "I appreciate you so much for what you do for me!", head: "/work/spot-edwards.webp", initials: "RE", shot: "/work/cvcs-d.webp", url: "https://centerforveincareandsurgery.com/", label: "centerforveincareandsurgery.com", approved: false },
-  { slug: "mcbride", name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "Looks great", head: "/work/spot-mcbride.webp", initials: "PM", shot: "/work/spot-bluffs-home.webp", url: "https://thebluffs.com/", label: "thebluffs.com", approved: false },
+  { slug: "edwards", name: "Robert Edwards, DO", practice: "Center for Vein Care · Columbus, GA", quote: "InflowMD has been vital to the growth and sustainability of my practice for the past five years. From creating my business website to patient accessibility, the platform has been very successful. I would highly recommend their services realizing many people search the internet for their needs!", excerpt: "InflowMD has been vital to the growth and sustainability of my practice for the past five years.", head: "/work/spot-edwards.webp", initials: "RE", shot: "/work/cvcs-d.webp", url: "https://centerforveincareandsurgery.com/", label: "centerforveincareandsurgery.com", approved: true },
+  { slug: "mcbride", name: "Paul McBride", practice: "The Bluffs Med Spa & Massage · Bluffton, SC", quote: "InflowMD has been a key partner in the growth of The Bluffs Med Spa & Massage. From improving our website and online visibility to helping us successfully launch our web presence for AIM Training Academy and AIM Mobile Med Spa, they have played a key role in expanding our brands. They understand how to position and market our services, execute quickly, and are always responsive. It’s been a great experience working with them.", excerpt: "InflowMD has been a key partner in the growth of The Bluffs Med Spa & Massage.", head: "/work/spot-mcbride.webp", initials: "PM", shot: "/work/spot-bluffs-home.webp", url: "https://thebluffs.com/", label: "thebluffs.com", approved: true },
 ];
 
 export const shownSpots = () => SPOTS.filter((s) => s.approved || process.env.VERCEL_ENV !== "production");

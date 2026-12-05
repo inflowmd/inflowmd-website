@@ -10,7 +10,7 @@ const spot = by.veinity;
 const spotCard = (s: Spot) => `<article class="sc" id="spot-${s.slug}">
   <a class="shot" href="${s.url}" target="_blank" rel="noopener" aria-label="Open ${esc(s.label)} in a new tab"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(s.label)}</span></span><img src="${s.shot}" alt="${esc(s.label)}, built by InflowMD" loading="lazy" decoding="async" width="1280" height="800"></a>
   <div class="who">${s.head ? `<img class="av" src="${s.head}" alt="${esc(s.name)}" width="56" height="56" loading="lazy">` : `<span class="av ini" aria-hidden="true">${esc(s.initials)}</span>`}<div><div class="nm">${esc(s.name)}</div><div class="pr">${esc(s.practice)}</div></div></div>
-  <blockquote>“${esc(s.quote)}”</blockquote>
+  <blockquote${s.quote.length > 160 ? ' class="long"' : ""}>“${esc(s.quote)}”</blockquote>
   <a class="visit" href="${s.url}" target="_blank" rel="noopener">Visit website ↗</a>
 </article>`;
 const spots = shownSpots();

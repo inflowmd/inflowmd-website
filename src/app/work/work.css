@@ -132,6 +132,7 @@
 .iwork .sc .nm{font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.2}
 .iwork .sc .pr{margin-top:3px;color:var(--ink-2);font-size:14px;line-height:1.35}
 .iwork .sc blockquote{flex:1;margin:18px 12px 0;font:400 clamp(22px,1.9vw,26px)/1.25 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
+.iwork .sc blockquote.long{font-size:clamp(18px,1.4vw,20px);line-height:1.35}
 .iwork .sc .visit{align-self:flex-start;margin:20px 12px 0;display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue);font-weight:500;font-size:15px;text-decoration:none;transition:border-color .2s var(--ease)}
 .iwork .sc .visit:hover{border-color:var(--blue)}
 .iwork .sc .visit:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
