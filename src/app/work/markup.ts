@@ -1,7 +1,7 @@
 // /work page markup, ported from the approved portfolio concept. engine.ts
 // adds pointer tilt and the case view on top of this server-rendered HTML.
 import { ARROW, CLIENTS, REVIEWS_READ, desk, duo, esc, perfChips, phone, type Client } from "./data";
-import { shownSpots, type Spot } from "./spots";
+import { shownSpots, spotGridClass, type Spot } from "./spots";
 
 const by = Object.fromEntries(CLIENTS.map((c) => [c.id, c])) as Record<string, Client>;
 const total = CLIENTS.reduce((n, c) => n + c.count, 0).toLocaleString("en-US");
@@ -44,7 +44,7 @@ export const MARKUP = `<main class="wk">
 ${spots.length ? `<section class="sec wrap" id="client-spotlights">
   <div class="eyebrow">Client Spotlights</div>
   <h2>In our clients’ own words.</h2>
-  <div class="scs">${spots.map(spotCard).join("")}</div>
+  <div class="scs${spotGridClass(spots.length)}">${spots.map(spotCard).join("")}</div>
 </section>` : ""}
 
 <section class="sec wrap" id="spotlight">

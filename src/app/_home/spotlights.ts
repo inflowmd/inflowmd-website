@@ -1,6 +1,6 @@
 // Homepage Client Spotlights: each client's photo and words, linking to that
 // client's card on /work. The site screenshots live on /work only.
-import { escSpot as esc, shownSpots } from "../work/spots";
+import { escSpot as esc, shownSpots, spotGridClass } from "../work/spots";
 
 const card = (s: ReturnType<typeof shownSpots>[number]) => `<a class="cs-card" href="/work#spot-${s.slug}">
   <span class="cs-mark" aria-hidden="true">“</span>
@@ -21,7 +21,7 @@ export function spotlightsSection(): string {
       <div class="eyebrow">Client Spotlights</div>
       <h2 id="cs-title">In our clients’ own words.</h2>
     </div>
-    <div class="cs-grid">${spots.map(card).join("")}</div>
+    <div class="cs-grid${spotGridClass(spots.length)}">${spots.map(card).join("")}</div>
     <a class="btn btn-quiet cs-all" href="/work">See all our work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
