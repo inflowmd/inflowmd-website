@@ -308,73 +308,35 @@ export function startHome() {
     if ('ResizeObserver' in window) new ResizeObserver(() => place(true)).observe(stage);
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? startAuto() : pauseAuto()), {threshold: .4}).observe(app);
   })();
-  /* v10 hero: neural network canvas + AI answer demo loop */
+  /* hero: one question types once, then the headline comes into focus. A tap asks another; nothing changes on its own. */
   (function(){
-    const cv = $('#ahNet'), demo = $('#ahDemo');
-    if (!cv || !demo) return;
-    const ctx = cv.getContext('2d');
-    let W = 0, H = 0, dpr = 1, pts = [], mx = -999, my = -999, raf = 0, vis = true;
-    function size(){
-      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, W * H / 11000));
-      pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.4 + .6, g: Math.random() < .14}));
+    const box = $('#aqBox'), ask = $('#aqAsk'), qEl = $('#aqQ'), h = $('#aqH');
+    if (!box || !ask || !qEl || !h) return;
+    const qs = ['Who’s the best vein specialist near me?', 'Where should I get Botox near me?', 'Which dermatologist near me takes my insurance?', 'Is there a cardiologist near me with openings this week?'];
+    let n = 0, tm = 0;
+    function type(q, done){
+      clearTimeout(tm); box.classList.remove('aq-done'); qEl.textContent = '';
+      let k = 0;
+      const step = () => {
+        qEl.textContent = q.slice(0, ++k);
+        if (k < q.length) tm = setTimeout(step, 34 + Math.random() * 46);
+        else tm = setTimeout(() => { box.classList.add('aq-done'); if (done) done(); }, 420);
+      };
+      tm = setTimeout(step, 450);
     }
-    function draw(){
-      ctx.clearRect(0, 0, W, H);
-      const L = 140;
-      for (let i = 0; i < pts.length; i++){
-        const a = pts[i];
-        if (!reduce){ a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
-        for (let j = i + 1; j < pts.length; j++){
-          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-          if (d < L){ ctx.strokeStyle = 'rgba(120,165,255,' + (.16 * (1 - d / L)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        }
-        const md = Math.hypot(a.x - mx, a.y - my);
-        if (md < 180){ ctx.strokeStyle = 'rgba(160,200,255,' + (.35 * (1 - md / 180)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
-        ctx.fillStyle = a.g ? 'rgba(150,210,90,.9)' : 'rgba(190,215,255,.75)';
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
-      }
-      if (!reduce && vis) raf = requestAnimationFrame(draw);
-    }
-    const box = cv.parentElement;
-    box.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    box.addEventListener('pointerleave', () => { mx = my = -999; });
-    size(); draw();
-    addEventListener('resize', () => { size(); if (reduce) draw(); });
-    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(draw); })).observe(box);
-
-    /* the demo: question types, AI reads, answer streams, practice card lands */
-    const Q = 'Who’s the best vein specialist near me that takes my insurance?';
-    const A = 'Based on what their site says, <b>Your Practice</b> looks like a strong fit. Board-certified vein specialists, your insurance plan listed, and same-week visits you can book online.';
-    const qEl = $('#ahQ'), aEl = $('#ahA'), reads = $$('.ah-read', demo), meter = $('#ahMeter');
-    const words = A.split(/(<b>.*?<\/b>|\s+)/).filter(w => w && w.trim());
-    aEl.innerHTML = words.map(w => '<span class="w">' + w + '</span>').join(' ');
-    const ws = $$('.w', aEl);
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    let alive = true;
-    function setReads(n){ reads.forEach((r, i) => r.classList.toggle('on', i < n)); if (meter) meter.style.width = (n / reads.length * 100) + '%'; }
-    function show(){ demo.dataset.st = 3; qEl.textContent = Q; ws.forEach(w => w.classList.add('in')); setReads(reads.length); }
-    if (reduce) { show(); return; }
-    async function loop(){
-      while (alive){
-        demo.dataset.st = 0; qEl.textContent = ''; ws.forEach(w => w.classList.remove('in')); setReads(0);
-        await wait(1400);
-        for (let i = 1; i <= Q.length; i++){ qEl.textContent = Q.slice(0, i); await wait(28 + Math.random() * 30); }
-        await wait(350);
-        demo.dataset.st = 1;
-        if (!reads.length) await wait(1500);
-        for (let i = 1; i <= reads.length; i++){ await wait(380); setReads(i); }
-        await wait(300);
-        demo.dataset.st = 2;
-        for (const w of ws){ w.classList.add('in'); await wait(55); }
-        await wait(250);
-        demo.dataset.st = 3;
-        await wait(5200);
-      }
-    }
-    demo.dataset.st = 0;
-    loop();
+    ask.addEventListener('click', () => {
+      n = (n + 1) % qs.length;
+      h.classList.add('aq-focus');
+      if (reduce) { qEl.textContent = qs[n]; return; }
+      box.classList.add('aq-js');
+      type(qs[n]);
+    });
+    /* Take over from the CSS fallback only if it hasn't shown the question yet. */
+    const anim = h.getAnimations ? h.getAnimations()[0] : null;
+    if (reduce || !anim || anim.currentTime == null || anim.currentTime > 900) return;
+    qEl.textContent = '';
+    box.classList.add('aq-js');
+    type(qs[0], () => h.classList.add('aq-focus'));
   })();
   /* v10 vein showcase: the app plays on its own; steps are tappable */
   (function(){

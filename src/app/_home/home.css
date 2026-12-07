@@ -340,129 +340,58 @@
 @media (prefers-reduced-motion:reduce){
 .ifx .hc-dev{opacity:1;transform:none}
 }
+/* hero: one question, one answer */
 .ifx .ai-hero{padding:10px 10px 0}
-.ifx .ah-box{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;color:#fff;background:#03050B;min-height:calc(100svh - var(--nav-h) - 10px);display:grid}
-.ifx .ah-box > .ah-inner{align-content:center;width:100%}
-.ifx .ah-net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
-.ifx .ah-aura{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.ifx .ah-aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
-.ifx .ah-aura i:nth-child(1){width:52vw;height:52vw;left:-12vw;top:-22vw;background:radial-gradient(circle,#1E5BFF 0%,transparent 65%);animation:ifx-ahA1 18s ease-in-out infinite alternate}
-.ifx .ah-aura i:nth-child(2){width:44vw;height:44vw;right:-14vw;top:4vw;background:radial-gradient(circle,#6D3BFF 0%,transparent 65%);opacity:.5;animation:ifx-ahA2 22s ease-in-out infinite alternate}
-.ifx .ah-aura i:nth-child(3){width:40vw;height:40vw;left:30vw;bottom:-26vw;background:radial-gradient(circle,#84B83B 0%,transparent 62%);opacity:.38;animation:ifx-ahA3 20s ease-in-out infinite alternate}
-@keyframes ifx-ahA1{to{transform:translate(14vw,10vw) scale(1.15)}}
-@keyframes ifx-ahA2{to{transform:translate(-12vw,8vw) scale(.9)}}
-@keyframes ifx-ahA3{to{transform:translate(-10vw,-8vw) scale(1.2)}}
-.ifx .ah-scan{position:absolute;left:0;right:0;top:0;height:140px;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(120,170,255,.07) 70%,rgba(160,200,255,.22) 99%,transparent);animation:ifx-ahScan 7s cubic-bezier(.5,0,.5,1) infinite}
-@keyframes ifx-ahScan{0%{transform:translateY(-160px)}70%,100%{transform:translateY(110vh)}}
-.ifx .ah-inner{position:relative;max-width:1180px;margin:0 auto;padding:clamp(34px,4.6vw,60px) clamp(20px,4vw,48px) clamp(28px,4vw,56px);display:grid;gap:clamp(30px,4vw,52px)}
-.ifx .ah-copy{text-align:center;display:grid;justify-items:center}
-.ifx .ah-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:99px;font:500 13px/1.2 var(--mono);letter-spacing:.02em;color:rgba(255,255,255,.85);
-  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.ifx .ah-dot{width:8px;height:8px;border-radius:50%;background:#84B83B;box-shadow:0 0 0 0 rgba(132,184,59,.6);animation:ifx-ahPing 2s infinite}
-@keyframes ifx-ahPing{70%{box-shadow:0 0 0 10px rgba(132,184,59,0)}100%{box-shadow:0 0 0 0 rgba(132,184,59,0)}}
-.ifx .ah-h{margin:24px 0 0;font-size:clamp(46px,8.4vw,116px);line-height:.94;letter-spacing:-.055em;font-weight:650;color:#fff}
-.ifx .ah-l{display:block;overflow:hidden;padding-bottom:.06em}
-.ifx .ah-l > span{display:block;transform:translateY(105%);animation:ifx-ahRise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
-.ifx .ah-l + .ah-l > span{animation-delay:.18s}
-@keyframes ifx-ahRise{to{transform:none}}
-.ifx .ah-grad{font-style:normal;background:linear-gradient(90deg,#6FA6FF 0%,#B8D4FF 22%,#84B83B 48%,#C9F08F 62%,#6FA6FF 100%);background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:ifx-ahShine 6s linear infinite}
-@keyframes ifx-ahShine{to{background-position:-250% 0}}
-.ifx .ah-lead{margin-top:22px;max-width:46ch;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.7);opacity:0;animation:ifx-ahFade .9s var(--ease) .55s forwards}
-.ifx .ah-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;align-items:center;margin-top:30px;opacity:0;animation:ifx-ahFade .9s var(--ease) .75s forwards}
-@keyframes ifx-ahFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ifx .ah-box{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;color:#fff;background:#04060C;min-height:calc(100svh - var(--nav-h) - 10px);display:grid;place-items:center}
+.ifx .ah-box::after{content:"";position:absolute;left:50%;bottom:0;width:46%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(132,184,59,.8),transparent)}
+.ifx .aq-glow{position:absolute;left:-20%;right:-20%;bottom:-48%;height:85%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(45,108,223,.55),rgba(45,108,223,.12) 60%,transparent)}
+.ifx .aq-in{width:100%;max-width:1120px;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);display:grid;justify-items:center;text-align:center}
+.ifx .aq-ask{width:100%;max-width:700px;min-height:70px;display:flex;align-items:center;gap:14px;padding:10px 11px 10px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#EEF2F9;font:inherit;font-size:clamp(17px,1.5vw,20px);line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 20px 60px -20px rgba(45,108,223,.5);transition:border-color .3s}
+.ifx .aq-ask:hover{border-color:rgba(255,255,255,.32)}
+.ifx .aq-ask:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ifx .aq-spark{flex:none;width:22px;height:22px;color:#8FB4FF}
+.ifx .aq-qt{flex:1;min-width:0;display:grid}
+.ifx .aq-qt > span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ifx .aq-ghost{visibility:hidden}
+.ifx .aq-car{display:none;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:#8FB4FF;animation:ifx-aqBlink 1s steps(1) infinite}
+.ifx .aq-js:not(.aq-done) .aq-car{display:inline-block}
+@keyframes ifx-aqBlink{50%{opacity:0}}
+.ifx .aq-send{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#04060C;transition:background .35s,color .35s}
+.ifx .aq-send svg{width:20px;height:20px}
+.ifx .aq-js:not(.aq-done) .aq-send{background:rgba(255,255,255,.14);color:rgba(255,255,255,.5)}
+.ifx .ai-hero .aq-h{margin:clamp(30px,4vw,46px) 0 16px;font-size:clamp(48px,7.6vw,104px);line-height:.95;letter-spacing:-.055em;font-weight:650;color:#fff}
+.ifx .aq-l{display:block}
+.ifx .aq-l2{color:#B9C3D6}
+.ifx .aq-h b{color:#84B83B;font-weight:inherit}
+.ifx .aq-lead{margin:0 0 34px;max-width:30em;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#A9B3C7;text-wrap:pretty}
+.ifx .aq-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px;align-items:center}
 .ifx .ah-btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;background:#fff;color:#04112A;font-weight:600;font-size:16.5px;text-decoration:none;
   box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px -6px rgba(80,140,255,.65);transition:transform .2s var(--ease)}
 .ifx .ah-btn:hover{transform:translateY(-1px)}
 .ifx .ah-btn svg{width:14px;height:14px}
 .ifx .ah-ghost{color:rgba(255,255,255,.85);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
 .ifx .ah-ghost:hover{color:#fff;border-color:#fff}
-.ifx .ah-demo{position:relative;width:100%;max-width:1040px;justify-self:center;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);border-radius:26px;
-  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 40px 90px -30px rgba(0,0,0,.8);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;animation:ifx-ahFade 1s var(--ease) .9s forwards}
-.ifx .ah-demo::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;z-index:-1;pointer-events:none;
-  background:conic-gradient(from var(--ah-a,0deg),transparent 0 70%,rgba(111,166,255,.9) 82%,rgba(132,184,59,.9) 90%,transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ifx-ahSpin 6s linear infinite}
-@property --ah-a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes ifx-ahSpin{to{--ah-a:360deg}}
-.ifx .ah-chat{padding:22px 24px 24px;display:grid;gap:14px;align-content:start;border-right:1px solid rgba(255,255,255,.08)}
-.ifx .ah-chat-top{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
-.ifx .ah-spark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#3B7BFF,#84B83B);color:#fff}
-.ifx .ah-spark svg{width:15px;height:15px;animation:ifx-ahTwinkle 3s ease-in-out infinite}
-@keyframes ifx-ahTwinkle{50%{transform:rotate(45deg) scale(.85)}}
-.ifx .ah-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55)}
-.ifx .ah-live i{width:6px;height:6px;border-radius:50%;background:#FF5A5F;animation:ifx-ahBlink 1.4s infinite}
-@keyframes ifx-ahBlink{50%{opacity:.25}}
-.ifx .ah-q{justify-self:end;max-width:92%;min-height:46px;padding:12px 16px;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,#2E6BFF,#1D4FD0);font-size:16px;line-height:1.4;font-weight:500}
-.ifx .ah-caret{display:inline-block;width:2px;height:1.05em;background:#fff;margin-left:2px;vertical-align:-2px;animation:ifx-ahBlink .9s steps(1) infinite}
-.ifx .ah-demo:not([data-st="0"]) .ah-caret{display:none}
-.ifx .ah-think{display:flex;align-items:center;gap:10px;height:28px;font-size:14px;color:rgba(255,255,255,.65);opacity:0;transition:opacity .4s}
-.ifx .ah-demo[data-st="1"] .ah-think{opacity:1}
-.ifx .ah-think-t{background:linear-gradient(90deg,rgba(255,255,255,.4),#fff,rgba(255,255,255,.4));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ifx-ahShine 1.6s linear infinite}
-.ifx .ah-orb{width:18px;height:18px;border-radius:50%;background:conic-gradient(#6FA6FF,#84B83B,#6D3BFF,#6FA6FF);animation:ifx-ahOrb 1.2s linear infinite;-webkit-mask:radial-gradient(circle,transparent 45%,#000 47%);mask:radial-gradient(circle,transparent 45%,#000 47%)}
-@keyframes ifx-ahOrb{to{transform:rotate(360deg)}}
-.ifx .ah-srcs{display:flex;gap:5px;margin-left:4px}
-.ifx .ah-srcs b{width:16px;height:16px;border-radius:5px;background:rgba(255,255,255,.14);animation:ifx-ahBlink 1s infinite}
-.ifx .ah-srcs b:nth-child(2){animation-delay:.2s}
-.ifx .ah-srcs b:nth-child(3){animation-delay:.4s}
-.ifx .ah-srcs b:nth-child(4){animation-delay:.6s}
-.ifx .ah-a{min-height:72px;font-size:16.5px;line-height:1.55;color:rgba(255,255,255,.88);margin-top:-30px}
-.ifx .ah-a b{color:#fff;font-weight:600;background:linear-gradient(90deg,rgba(111,166,255,.28),rgba(132,184,59,.28));border-radius:6px;padding:0 5px}
-.ifx .ah-a .w{opacity:0;filter:blur(4px);transition:opacity .35s,filter .35s}
-.ifx .ah-a .w.in{opacity:1;filter:none}
-.ifx .ah-card{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:rgba(255,255,255,.95);color:#081633;
-  opacity:0;transform:translateY(14px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.ifx .ah-demo[data-st="3"] .ah-card{opacity:1;transform:none}
-.ifx .ah-thumb{width:86px;height:62px;border-radius:10px;flex:none;position:relative;overflow:hidden;background:linear-gradient(140deg,#EAF1FF,#C9DBFF);padding:8px;display:grid;gap:4px;align-content:start}
-.ifx .ah-thumb span{display:block;height:5px;border-radius:3px;background:#2D6CDF;opacity:.35}
-.ifx .ah-thumb span:first-child{width:55%;opacity:.8;height:7px}
-.ifx .ah-thumb span:nth-child(2){width:80%}
-.ifx .ah-thumb span:nth-child(3){width:40%}
-.ifx .ah-thumb i{position:absolute;right:8px;bottom:8px;width:30px;height:12px;border-radius:99px;background:#2D6CDF}
-.ifx .ah-cmeta{min-width:0}
-.ifx .ah-cmeta b{font-size:16px;font-weight:600;letter-spacing:-.02em}
-.ifx .ah-cmeta small{display:flex;align-items:center;gap:5px;font:500 12px/1 var(--mono);color:#5B6B88;margin-top:4px}
-.ifx .ah-cmeta small svg{width:9px;height:9px}
-.ifx .ah-tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
-.ifx .ah-tags span{font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:99px;background:#EEF3FB;color:#33405A}
-.ifx .ah-book{margin-left:auto;flex:none;height:40px;padding:0 16px;border-radius:99px;background:#2D6CDF;color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center;
-  box-shadow:0 0 0 0 rgba(45,108,223,.6)}
-.ifx .ah-demo[data-st="3"] .ah-book{animation:ifx-ahPulse 1.8s .6s infinite}
-@keyframes ifx-ahPulse{70%{box-shadow:0 0 0 12px rgba(45,108,223,0)}100%{box-shadow:0 0 0 0 rgba(45,108,223,0)}}
-.ifx .ah-reads{padding:22px 24px;display:grid;gap:10px;align-content:start}
-.ifx .ah-reads-k{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55);margin-bottom:6px}
-.ifx .ah-read{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:500;color:rgba(255,255,255,.45);
-  background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:color .4s,background .4s,box-shadow .4s}
-.ifx .ah-read i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);transition:background .3s,box-shadow .3s}
-.ifx .ah-read i svg{width:12px;height:12px;opacity:0;transition:opacity .3s}
-.ifx .ah-read.on{color:#fff;background:rgba(132,184,59,.1);box-shadow:inset 0 0 0 1px rgba(132,184,59,.35)}
-.ifx .ah-read.on i{background:#84B83B;box-shadow:none}
-.ifx .ah-read.on i svg{opacity:1}
-.ifx .ah-meter{display:flex;align-items:center;gap:12px;margin-top:6px;font:500 12px/1 var(--mono);color:rgba(255,255,255,.6)}
-.ifx .ah-meter b{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
-.ifx .ah-meter i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#3B7BFF,#84B83B);transition:width .6s var(--ease)}
-@media (max-width:860px){
-.ifx .ah-demo{grid-template-columns:1fr}
-.ifx .ah-chat{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
-.ifx .ah-reads{grid-template-columns:1fr 1fr;gap:8px}
-.ifx .ah-reads-k,.ifx .ah-meter{grid-column:1/-1}
-.ifx .ah-read{height:auto;min-height:40px;padding:8px 10px;font-size:13px;gap:8px}
-}
+/* without the script the question and headline still arrive in this order */
+.ifx .aq-t{opacity:0;animation:ifx-aqOn .01s 1.1s forwards}
+.ifx .ai-hero .aq-h{opacity:.12;filter:blur(6px);animation:ifx-aqFocus 1.1s ease 1.4s forwards}
+@keyframes ifx-aqOn{to{opacity:1}}
+@keyframes ifx-aqFocus{to{opacity:1;filter:none}}
+.ifx .aq-js .aq-t{opacity:1;animation:none}
+.ifx .aq-js .aq-h{animation:none;transition:opacity 1.1s ease,filter 1.1s ease}
+.ifx .aq-js .aq-h.aq-focus{opacity:1;filter:none}
 @media (max-width:560px){
 .ifx .ai-hero{padding:8px 8px 0}
 .ifx .ah-box{border-radius:28px}
-.ifx .ah-h{font-size:clamp(40px,12.4vw,56px)}
-.ifx .ah-q{font-size:15px}
-.ifx .ah-a{font-size:15px}
-.ifx .ah-thumb{display:none}
-.ifx .ah-reads{display:none}
-.ifx .ah-chat{border-bottom:0}
+.ifx .aq-ask{border-radius:26px;padding:14px 10px 14px 18px;font-size:17.5px}
+.ifx .aq-qt > span{white-space:normal}
+.ifx .aq-send{width:42px;height:42px}
+.ifx .aq-lead{margin-bottom:28px}
+.ifx .aq-ctas{flex-direction:column;gap:18px;width:100%}
+.ifx .aq-ctas .ah-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-.ifx .ah-aura i,.ifx .ah-scan,.ifx .ah-grad,.ifx .ah-demo::before,.ifx .ah-dot{animation:none}
-.ifx .ah-l > span{transform:none;animation:none}
-.ifx .ah-lead,.ifx .ah-ctas,.ifx .ah-demo{opacity:1;animation:none}
+.ifx .aq-t,.ifx .ai-hero .aq-h{animation:none;opacity:1;filter:none}
+.ifx .aq-car{animation:none}
 }
 .ifx .show.show-vein{height:auto}
 .ifx .show-vein .show-pin{position:relative;top:auto;height:auto;min-height:min(880px,calc(100svh - var(--nav-h)))}
@@ -935,8 +864,6 @@
 @media (max-width:760px){
 .ifx .logo img{height:24px}
 }
-.ifx .ah-demo{grid-template-columns:1fr;max-width:720px}
-.ifx .ah-chat{border-right:0;border-bottom:0}
 .ifx .show-copy h3 em,.ifx .sb h3 em,.ifx .hc-hero h5 em,.ifx .hv-h em,.ifx .hv-check h5 em,.ifx .hvm-check h5 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;font-size:inherit}
 .ifx .show-box{--sx-ink:#fff;--sx-ink2:rgba(255,255,255,.72);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.22);--sx-soft:rgba(255,255,255,.08);--sx-btn:#fff;--sx-btn-ink:#0B1B34;--sx-bar:#5B9BFF;--sx-k:#9DC1FF}
 .ifx .show-aes .show-box{--sx-k:#F2C3AF;--sx-btn-ink:#2A1A14}
