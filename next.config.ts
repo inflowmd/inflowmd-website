@@ -11,8 +11,25 @@ const nextConfig: NextConfig = {
      */
     inlineCss: true,
   },
+  async rewrites() {
+    return [
+      // Plan builder preview (Dec 2026): unlisted, direct link only. The page
+      // is a standalone HTML file in public/pricing-v2 so it can be iterated on
+      // without touching /pricing. Not in the nav, sitemap or any link.
+      { source: "/pricing-v2", destination: "/pricing-v2/index.html" },
+    ];
+  },
   async headers() {
     return [
+      {
+        // Plan builder preview: never indexed or followed.
+        source: "/pricing-v2/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/pricing-v2",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         // Previous homepage, kept for reference only: never indexed or followed.
         source: "/old",

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build your InflowMD engine (preview)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/pricing-v2/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(/pricing-v2/geist.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+/* VOICE: showroom calm; big type, real detail, nothing vague.
+   IDEA: a car order page. Essentials is the base model; every add-on docks onto it.
+   PICTURE: one large, clean product scene per item (browser, phone, profile, report), crossfading as you scroll or tap.
+   COLOUR and TYPE: InflowMD's live palette: white, ink #0C1424, blue #2D6CDF, soft blue, green #84B83B for checks; Geist.
+   LAYOUT: sticky stage left with caption and build strip, choices scroll right, sticky price bar; phones stack the stage on top. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FFFFFF,#08090D);--stage:light-dark(#F3F5F9,#10131A);--card:light-dark(#FFFFFF,#161A22);
+ --ink:light-dark(#0C1424,#EEF1F6);--ink2:light-dark(#536072,#A3ACBB);--ink3:light-dark(#8B95A7,#6F7889);
+ --line:light-dark(rgba(12,20,36,.09),rgba(255,255,255,.10));--ghost:light-dark(#F3F5F9,rgba(255,255,255,.06));
+ --blue:#2D6CDF;--blued:#245DCC;--bsoft:light-dark(#E7F0FE,rgba(45,108,223,.18));
+ --ok:#84B83B;--okink:light-dark(#4D7C0F,#A6D16A);--ease:cubic-bezier(.2,.8,.2,1);--nav:56px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}a{color:inherit}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.nav>a:first-child{display:flex;align-items:center}
+.nav img{height:22px;width:auto;display:block}
+:root[data-theme=dark] .nav img{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nav img{filter:brightness(0) invert(1)}}
+.nav .mid{flex:1;text-align:center;font-weight:500;font-size:15px;color:var(--ink2)}
+.nav .call{font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}
+.stage{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));background:var(--stage);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.cap{padding:22px clamp(20px,3vw,40px) 0;display:flex;align-items:flex-start;gap:14px}
+.cap .tx{flex:1}
+.cap small{display:block;font-size:13px;color:var(--ink2);font-weight:500}
+.cap b{display:block;font-size:clamp(20px,1.9vw,26px);line-height:1.15;letter-spacing:-.02em;margin-top:2px}
+.st{flex:none;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.st.in{color:var(--okink)}.st.add{color:#fff;background:var(--blue);border-color:var(--blue)}
+.cvw{position:relative}
+.cv{position:absolute;left:50%;top:50%;width:760px;height:500px;transform-origin:center}
+.strip{padding:0 clamp(20px,3vw,40px) 20px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.strip .g{display:flex;gap:5px;align-items:center}
+.strip .g>span{font-size:11px;color:var(--ink3);margin-right:2px}
+.strip i{width:22px;height:8px;border-radius:4px;background:var(--line);transition:background .3s}
+.strip i.on{background:var(--blue)}.strip i.cur{outline:2px solid var(--ink);outline-offset:2px}
+
+/* scenes: always-light product UI */
+.sc{position:absolute;inset:0;opacity:0;transform:scale(.985);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none;color:#0C1424;font-size:13px;line-height:1.4}
+.sc.show{opacity:1;transform:none}
+.sc>*{position:absolute}
+.win{background:#fff;border-radius:14px;border:1px solid rgba(12,20,36,.08);box-shadow:0 40px 80px -40px rgba(12,20,36,.38),0 2px 6px rgba(12,20,36,.05);overflow:hidden}
+.tb{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#F6F7FA;border-bottom:1px solid #ECEEF3}
+.tb i{width:10px;height:10px;border-radius:50%;background:#DADFE7}
+.url{margin:0 auto;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E6E9EF;border-radius:8px;padding:3px 14px;font-size:12px;color:#536072;min-width:46%;justify-content:center}
+.ph{width:200px;height:410px;background:#0C1424;border-radius:42px;padding:8px;box-shadow:0 40px 70px -34px rgba(12,20,36,.5)}
+.ps{background:#fff;border-radius:34px;height:100%;overflow:hidden;position:relative;padding:44px 16px 16px}
+.ps::before{content:"";position:absolute;top:12px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#0C1424}
+.cd{background:#fff;border-radius:18px;border:1px solid rgba(12,20,36,.07);box-shadow:0 30px 60px -36px rgba(12,20,36,.35);padding:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid rgba(12,20,36,.08);border-radius:999px;padding:8px 14px;font-weight:500;box-shadow:0 10px 24px -16px rgba(12,20,36,.35);white-space:nowrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.ck{width:18px;height:18px;border-radius:50%;background:#84B83B;flex:none;display:inline-grid;place-items:center}
+.ck::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.bt{display:inline-block;background:#2D6CDF;color:#fff;font-weight:600;border-radius:999px;padding:9px 16px;font-size:13px}
+.bt.o{background:#fff;color:#0C1424;border:1px solid #DDE2EA}
+.sk{height:9px;border-radius:5px;background:#EDF0F5;margin:7px 0}
+.h1{font-size:30px;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 10px}
+.mu{color:#536072}.sm{font-size:12px}
+.bl{color:#2D6CDF}.b{font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F5}
+.row:last-child{border-bottom:0}
+.row .r{margin-left:auto;font-weight:600;color:#4D7C0F;font-size:12px}
+.ic{width:34px;height:34px;border-radius:10px;background:#E7F0FE;display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px;stroke:#2D6CDF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mapbg{background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(45,108,223,.10) 22px 23px),repeating-linear-gradient(90deg,transparent 0 28px,rgba(45,108,223,.10) 28px 29px),#EEF3FB;position:relative;overflow:hidden}
+.road{position:absolute;background:#fff;border-radius:6px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2D6CDF;box-shadow:0 6px 12px -4px rgba(45,108,223,.6)}
+.pin.g{background:#B9C2D0;box-shadow:none;width:18px;height:18px}
+.stars{color:#F4B400;letter-spacing:2px;font-size:18px}
+.tag{font-size:11px;color:#8B95A7;font-weight:500}
+.hl{background:#E7F0FE;color:#245DCC;border-radius:4px;padding:0 4px}
+
+/* side */
+.side{padding:0 clamp(20px,3vw,44px);border-left:1px solid var(--line)}
+.sec{padding:clamp(40px,6vh,64px) 0 clamp(24px,4vh,40px);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(34px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,2.4vw,34px);line-height:1.08;letter-spacing:-.025em;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--ink2);margin:0 0 18px;max-width:46ch}
+.small{font-size:13px;color:var(--ink3)}
+.mock{display:inline-flex;font-size:13px;color:var(--ink2);background:var(--ghost);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.tierh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tierh .num{font-size:18px;font-weight:600;color:var(--ink2)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sp{min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:600;font-size:14px;padding:8px}
+.sp[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.pk{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--bsoft);margin:6px 0 14px}
+.pk p{margin:0;flex:1;font-size:14px}.pk p b{display:block;font-size:15px}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start;padding:16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card);cursor:pointer;transition:border-color .2s}
+.it.cur{border-color:color-mix(in srgb,var(--blue) 55%,var(--line))}
+.it .ix{width:36px;height:36px;border-radius:10px;background:var(--bsoft);display:grid;place-items:center}
+.it .ix svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.it b{display:block;font-weight:600;line-height:1.3}
+.it p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.it .inc{font-size:13px;font-weight:600;color:var(--okink);white-space:nowrap;padding-top:2px}
+.tog{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tog[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.ph-n{display:inline-block;font-size:11px;font-weight:600;color:var(--ink2);border:1px dashed var(--ink3);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.budget{grid-column:1/-1;margin-top:10px;padding:14px;border-radius:12px;background:var(--ghost);cursor:default}
+.budget .big{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.range{width:100%;accent-color:var(--blue);height:40px}
+.rows{border-top:1px solid var(--line);margin:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--ink2)}.rows dd{margin:0;font-weight:600;text-align:right}
+.rows .tot dd,.rows .tot dt{font-size:18px;color:var(--ink);font-weight:700}
+s{color:var(--ink3);font-weight:400}
+.form{display:grid;gap:10px;margin-top:20px}
+.form label{font-size:13px;color:var(--ink2)}
+.form input{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-top:4px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;width:100%}
+.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.done{display:none;padding:22px;border-radius:16px;background:var(--bsoft);margin-top:20px}
+.done b{display:block;font-size:20px;margin-bottom:6px}
+.saved .form{display:none}.saved .done{display:block}
+footer{padding:40px 0 24px;font-size:13px;color:var(--ink3)}
+.bar{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:14px;margin:0 calc(-1*clamp(20px,3vw,44px));padding:14px clamp(20px,3vw,44px) calc(14px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.bar .who{flex:1;line-height:1.25}.bar .who b{display:block}.bar .who span{font-size:13px;color:var(--ink3)}
+.bar .pr{font-size:24px;font-weight:700;letter-spacing:-.02em}.bar .pr small{font-size:14px;font-weight:500;color:var(--ink2)}
+.bar .go{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;padding:0 16px;min-height:44px;cursor:pointer}
+
+@media (max-width:979px){
+ .wrap{display:block}
+ .stage{height:clamp(300px,46svh,420px);z-index:5;border-bottom:1px solid var(--line)}
+ .cap{padding-top:14px}.cap b{font-size:16px}.cap small{font-size:12px}
+ .strip{padding-bottom:12px}.strip .g>span{display:none}.strip i{width:14px;height:6px}
+ .side{border-left:0}.nav .mid{display:none}
+ html{scroll-padding-top:calc(var(--nav) + clamp(300px,46svh,420px) + 12px)}
+}
+@media (max-width:600px){
+ .it{grid-template-columns:auto 1fr;padding:14px}
+ .it>.ctl{grid-column:2}
+ .bar .who span{display:none}.bar .pr{font-size:20px}
+ .pk{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+ <a href="/" aria-label="InflowMD home"><img src="/inflowmd-final.png" alt="InflowMD" width="147" height="22"></a>
+ <div class="mid">Build your engine</div>
+ <a class="call" href="/get-started">Book a call</a>
+ <div class="prog" id="prog"></div>
+</nav>
+
+<div class="wrap">
+ <div class="stage" aria-live="polite">
+  <div class="cap"><div class="tx"><small id="ct">Essentials · base model</small><b id="cn">Responsive, mobile-friendly website</b></div><span class="st in" id="cs">Included</span></div>
+  <div class="cvw" id="cvw"><div class="cv" id="cv"></div></div>
+  <div class="strip" id="strip"></div>
+ </div>
+
+ <main class="side">
+  <section class="sec" data-a="web">
+   <span class="mock">Preview · not linked from the site yet</span>
+   <h1>Build your practice's engine.</h1>
+   <p class="lead">Every build starts with Essentials, the base model. Scroll to see exactly what's in it, then add what you need, one piece at a time or as a package.</p>
+   <p class="small" style="margin:0 0 10px">Who are your patients?</p>
+   <div class="specs" id="specs"></div>
+  </section>
+  <div id="tiers"></div>
+  <section class="sec" id="s-save" data-a="">
+   <h2>Your build</h2>
+   <p class="lead">This isn't an order. Save it and we'll come back with a plan for your practice.</p>
+   <dl class="rows" id="sum"></dl>
+   <p class="small" style="margin-top:12px">Every build: setup fee waived, 12-month commitment, billed monthly. Built and hosted on InflowMD's managed platform. If you leave, you get your original site backup, and your custom build can be licensed for a one-time buyout.</p>
+   <div id="savebox">
+    <form class="form" id="form">
+     <label>Practice name<input id="f-pr" autocomplete="organization" required></label>
+     <label>Your name<input id="f-nm" autocomplete="name" required></label>
+     <label>Email<input id="f-em" type="email" autocomplete="email" required></label>
+     <label>Phone (optional)<input id="f-ph" type="tel" autocomplete="tel"></label>
+     <button class="cta" type="submit">Save &amp; send to InflowMD</button>
+     <a class="cta alt" href="/get-started">Book a call instead</a>
+    </form>
+    <div class="done"><b>Your build is saved.</b><span id="donetxt"></span><p class="small">Preview only: nothing was sent yet.</p><button class="cta alt" id="edit" type="button" style="margin-top:12px">Change my build</button></div>
+   </div>
+  </section>
+  <footer>© 2026 InflowMD · Preview. Package prices from the current Growth Plans page; single-item prices are placeholders.</footer>
+  <div class="bar">
+   <div class="who"><b id="bn">Essentials</b><span id="bs">Base model</span></div>
+   <div class="pr num"><span id="bp">$500</span><small>/mo</small></div>
+   <button class="go" type="button" id="go">Save build</button>
+  </div>
+ </main>
+</div>
+
+<script>
+{
+const IC={
+ web:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ host:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ sec:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ gbp:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ form:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ dom:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/>',
+ post:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>',
+ rev:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ loc:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+ kw:'<path d="M4 7h16M4 12h10M4 17h7"/>',
+ blog:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/>',
+ cite:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="20" cy="6" r="0"/>',
+ ins:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+ ads:'<path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+ trk:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+ land:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>',
+ qtr:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+const TIERS=[
+ {n:"Essentials",p:500,s:500,d:"Fast, secure & compliant website",lead:"The base model. Every build includes all of this, on a fast, modern, AI-ready website built on Next.js."},
+ {n:"Visibility",p:900,s:1000,d:"Reviews + local visibility",lead:"Get chosen in your city: an active Google profile, more reviews, and local search built around your specialty."},
+ {n:"Growth",p:1500,s:1500,d:"Enhanced visibility + content engine",lead:"Keep climbing every month with optimized pages, new articles and your details in sync everywhere."},
+ {n:"Full Engine",p:2500,s:2000,d:"SEO + Ads + everything, fully managed",lead:"Add Google Ads, tracked from click to booked visit, with a strategy review every quarter."}
+];
+const ITEMS=[
+ {id:"web",t:0,n:"Responsive, mobile-friendly website",d:"A custom, mobile-first site built on Next.js, with fast load times and WCAG 2.1 AA accessibility. It looks right on every phone, tablet and desktop."},
+ {id:"host",t:0,n:"Managed hosting",d:"Your site runs on a secure global network that we manage. No servers, plugins or updates for your team to deal with."},
+ {id:"sec",t:0,n:"Security: malware scans, firewall, SSL, backups",d:"Malware scans, a firewall, SSL and backups are always on. With no plugins to patch and no public login page, there's far less to break in through."},
+ {id:"gbp",t:0,n:"Google Business Profile setup and optimization",d:"Your profile set up and optimized so patients find the right name, hours, phone and services on Google Search and Maps."},
+ {id:"form",t:0,n:"HIPAA-compliant appointment request forms",d:"Patients request a visit from any phone in under a minute, and the request reaches your team securely."},
+ {id:"dom",t:0,n:"Domain registration, managed renewals and DNS support",d:"We register your domain, renew it on time and handle DNS, so your address never lapses or breaks."},
+ {id:"post",t:1,a:150,n:"Google Business Profile updates: posts, photos, services",d:"We keep your profile active with fresh posts, new photos and an up-to-date list of your services."},
+ {id:"rev",t:1,a:200,n:"Reputation management: dashboard and review requests",d:"Review requests by text and email after every visit, plus monitoring across Google, Healthgrades, Vitals, Yelp and more, in one dashboard."},
+ {id:"loc",t:1,a:250,n:"Local SEO targeted to your city and specialty",d:"Your site and profile tuned so you show up when patients nearby search for what you treat."},
+ {id:"kw",t:2,a:250,n:"Keyword optimization for core service and local pages",d:"Each service and location page optimized for the words patients actually search."},
+ {id:"blog",t:2,a:300,n:"2 SEO blog posts per month",d:"Monthly content built around what patients search, written to rank on Google and get named by ChatGPT, Gemini and Perplexity."},
+ {id:"cite",t:2,a:150,n:"Enhanced citation management across major directories",d:"The same name, address and phone everywhere: Google, Apple Maps and 60+ directories."},
+ {id:"ins",t:2,a:100,n:"Monthly SEO insights",d:"A monthly look at how you're ranking, where traffic comes from and what we'll do next."},
+ {id:"ads",t:3,a:700,n:"Google Ads setup and ongoing management",d:"Campaigns for your highest-value procedures, with policy-compliant ads, managed and tuned every month."},
+ {id:"trk",t:3,a:250,n:"Conversion tracking: calls, forms, leads",d:"GA4, call tracking and lead attribution in one dashboard, so you see which clicks became booked visits."},
+ {id:"land",t:3,a:300,n:"Landing page optimization for ads",d:"Each ad opens a page built for that treatment, not your homepage, so more clicks turn into requests."},
+ {id:"qtr",t:3,a:100,n:"Quarterly strategy review",d:"Every quarter we sit down with you to review results and set the plan for the next one."}
+];
+const SPECS={
+ vein:{n:"Vein & vascular",cat:"Vein clinic",q:"vein doctor near me",tr:"Varicose vein treatment",slug:"varicose-veins",aq:"varicose vein treatment near me",h:"Heavy, aching legs? Let's find out why.",sub:"Modern vein care from a specialist near you.",b1:"Why do my legs feel heavy at night?",b2:"Spider veins or varicose veins: what's the difference?",r:"Leg pain, swelling, visible veins",kw:["varicose vein treatment","vein doctor"]},
+ spa:{n:"Med spa",cat:"Medical spa",q:"med spa near me",tr:"Botox & dermal fillers",slug:"botox",aq:"botox near me",h:"Look as good as you feel.",sub:"Personal aesthetic care from a team you trust.",b1:"Botox or filler: which one is right for you?",b2:"How to prepare for your first laser treatment",r:"Treatment you're interested in",kw:["Botox","med spa"]},
+ other:{n:"Other specialty",cat:"Specialty clinic",q:"specialist near me",tr:"Specialist consultation",slug:"consultation",aq:"specialist consultation near me",h:"Specialty care, close to home.",sub:"See a specialist without the long wait.",b1:"When should you see a specialist?",b2:"What to expect at your first visit",r:"Reason for visit",kw:["specialist","clinic"]}
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+n.toLocaleString("en-US");
+const ic=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+const lock='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4D7C0F" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const tb=u=>`<div class="tb"><i></i><i></i><i></i><span class="url">${lock}${u}</span></div>`;
+const site=S=>`<div style="display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid #EEF1F5"><span style="width:22px;height:22px;border-radius:7px;background:#2D6CDF"></span><b>Your Practice</b><span class="mu sm" style="margin-left:auto">Treatments</span><span class="mu sm">About</span><span class="mu sm">Insurance</span><span class="bt" style="padding:6px 12px;font-size:12px">Book a visit</span></div>`;
+const art='<div style="border-radius:16px;background:linear-gradient(155deg,#E7F0FE,#CFE0FB);position:relative;overflow:hidden"><svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="150" cy="40" r="70" fill="#fff" opacity=".45"/><path d="M-10 160 C 50 120, 90 190, 210 120" fill="none" stroke="#2D6CDF" stroke-width="3" opacity=".5"/><path d="M-10 185 C 60 150, 110 210, 210 150" fill="none" stroke="#2D6CDF" stroke-width="2" opacity=".3"/></svg></div>';
+const gprof=(S,w)=>`<div class="mapbg" style="height:150px"><span class="road" style="left:-10px;top:70px;width:120%;height:12px;transform:rotate(-6deg)"></span><span class="road" style="left:55%;top:-10px;width:12px;height:180px"></span><span class="pin" style="left:46%;top:46px"></span></div><div style="padding:18px 20px"><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Your Practice</div><div class="mu">${S.cat} · <span style="color:#1E8E3E;font-weight:600">Open</span> · Closes 5 PM</div><div style="display:flex;gap:${w?22:14}px;margin:16px 0 6px">${["Website","Directions","Call","Book"].map(x=>`<div style="text-align:center;font-size:11px;color:#245DCC"><div style="width:38px;height:38px;border-radius:50%;border:1px solid #DDE2EA;margin:0 auto 4px;display:grid;place-items:center"><span style="width:12px;height:12px;border-radius:3px;background:#2D6CDF;opacity:.85"></span></div>${x}</div>`).join("")}</div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div>`;
+const SC={
+ web:S=>`<div class="win" style="left:0;top:16px;width:540px;height:400px">${tb("yourpractice.com")}${site(S)}<div style="display:grid;grid-template-columns:1.15fr 1fr;gap:18px;padding:26px 22px;height:250px"><div><div class="h1">${S.h}</div><p class="mu" style="margin:0 0 16px">${S.sub}</p><span class="bt">Book a visit</span> <span class="bt o">Call us</span></div>${art}</div></div>
+  <div class="ph" style="left:556px;top:56px"><div class="ps"><div style="display:flex;align-items:center;gap:8px;margin-bottom:18px"><span style="width:18px;height:18px;border-radius:6px;background:#2D6CDF"></span><b>Your Practice</b></div><div style="font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px">${S.h}</div><p class="mu sm" style="margin:0 0 14px">${S.sub}</p><span class="bt" style="display:block;text-align:center">Book a visit</span><div style="height:110px;margin-top:16px;border-radius:14px;background:linear-gradient(155deg,#E7F0FE,#CFE0FB)"></div></div></div>
+  <div class="chips" style="left:0;top:440px"><span class="chip"><span class="ck"></span>Loads in under a second</span><span class="chip"><span class="ck"></span>WCAG 2.1 AA</span><span class="chip"><span class="ck"></span>Built on Next.js</span></div>`,
+ host:S=>`<svg viewBox="0 0 300 300" style="left:230px;top:20px;width:300px;height:300px"><circle cx="150" cy="150" r="120" fill="#fff" stroke="#CFE0FB" stroke-width="2"/><ellipse cx="150" cy="150" rx="52" ry="120" fill="none" stroke="#CFE0FB" stroke-width="2"/><ellipse cx="150" cy="150" rx="100" ry="120" fill="none" stroke="#E2ECFC" stroke-width="2"/><path d="M30 150h240M48 90h204M48 210h204" stroke="#E2ECFC" stroke-width="2"/>${[[95,85],[205,95],[70,170],[190,190],[140,235],[235,155]].map(([x,y])=>`<line x1="150" y1="150" x2="${x}" y2="${y}" stroke="#2D6CDF" stroke-width="1.5" opacity=".35"/><circle cx="${x}" cy="${y}" r="7" fill="#2D6CDF"/><circle cx="${x}" cy="${y}" r="13" fill="#2D6CDF" opacity=".15"/>`).join("")}<circle cx="150" cy="150" r="20" fill="#0C1424"/><path d="M142 150l6 6 10-11" stroke="#fff" stroke-width="3" fill="none"/></svg>
+  <div class="cd" style="left:140px;top:350px;width:480px;display:flex;gap:16px;align-items:center"><div class="ic">${ic("host")}</div><div><b>yourpractice.com</b><div class="mu sm">Served from a secure global network, managed by InflowMD</div></div><span class="r" style="margin-left:auto;color:#4D7C0F;font-weight:600;font-size:12px">Online</span></div>`,
+ sec:S=>`<svg viewBox="0 0 200 230" style="left:40px;top:60px;width:220px;height:254px"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C7BEA"/><stop offset="1" stop-color="#245DCC"/></linearGradient></defs><path d="M100 8l84 30v64c0 60-38 98-84 118C54 200 16 162 16 102V38z" fill="url(#sg)"/><path d="M100 8l84 30v64c0 60-38 98-84 118z" fill="#fff" opacity=".08"/><path d="M66 116l24 24 46-50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="cd" style="left:300px;top:40px;width:420px;padding:8px 22px">${[["Malware scans","sec"],["Firewall","host"],["SSL certificate","dom"],["Backups","post"]].map(([l,k])=>`<div class="row"><div class="ic">${ic(k)}</div><b>${l}</b><span class="r">On</span></div>`).join("")}</div>
+  <div class="chips" style="left:300px;top:330px"><span class="chip"><span class="ck"></span>No plugins to patch</span><span class="chip"><span class="ck"></span>No public login page</span></div>`,
+ gbp:S=>`<div class="win" style="left:170px;top:0;width:420px;height:470px;border-radius:20px">${gprof(S,1)}</div>
+  <div class="chip" style="left:30px;top:200px">Google Search</div><div class="chip" style="left:610px;top:260px">Google Maps</div>`,
+ form:S=>`<div class="ph" style="left:120px;top:30px;height:440px"><div class="ps"><b style="font-size:18px;display:block;margin-bottom:4px">Request an appointment</b><div class="mu sm" style="margin-bottom:14px">Your Practice</div>${["Full name","Mobile phone","Email",S.r].map(x=>`<div style="border:1px solid #E3E8EF;border-radius:10px;padding:9px 11px;margin-bottom:8px;color:#8B95A7;font-size:12px">${x}</div>`).join("")}<div style="display:flex;gap:6px;margin:4px 0 12px">${["Mon","Tue","Wed"].map((d,i)=>`<span style="flex:1;text-align:center;border-radius:8px;padding:6px 0;font-size:11px;${i===1?"background:#2D6CDF;color:#fff":"border:1px solid #E3E8EF"}">${d}</span>`).join("")}</div><span class="bt" style="display:block;text-align:center">Send request</span><div style="display:flex;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:11px;color:#4D7C0F">${lock} Private &amp; secure</div></div></div>
+  <div class="cd" style="left:380px;top:150px;width:330px;display:flex;gap:14px;align-items:center"><div class="ic">${ic("form")}</div><div><b>New appointment request</b><div class="mu sm">Delivered securely to your team</div></div></div>
+  <div class="chip" style="left:380px;top:250px"><span class="ck"></span>HIPAA-compliant</div>`,
+ dom:S=>`<div class="cd" style="left:60px;top:70px;width:640px;display:flex;align-items:center;gap:14px;padding:22px 26px;border-radius:999px">${lock.replace(/11/g,"20")}<span style="font-size:28px;font-weight:600;letter-spacing:-.02em">yourpractice.com</span></div>
+  <div class="cd" style="left:60px;top:190px;width:640px;padding:6px 24px">${[["Registration","Active"],["Renewal","Renews automatically"],["DNS","Managed by InflowMD"],["SSL","Valid"]].map(([a,b])=>`<div class="row"><b>${a}</b><span class="r">${b}</span></div>`).join("")}</div>`,
+ post:S=>`<div class="win" style="left:40px;top:10px;width:330px;height:470px;border-radius:20px">${gprof(S,0)}</div>
+  <div class="cd" style="left:400px;top:10px;width:320px;height:470px"><b style="font-size:16px">Updates</b><div class="tag" style="margin-bottom:12px">From the owner</div><div style="height:120px;border-radius:12px;background:linear-gradient(155deg,#CFE0FB,#E7F0FE)"></div><b style="display:block;margin-top:10px">${S.tr}</b><div class="mu sm">Posted this week · Learn more</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">${[0,1,2,3,4,5].map(i=>`<div style="height:62px;border-radius:10px;background:${["#E7F0FE","#DCE8FC","#EEF3FB"][i%3]}"></div>`).join("")}</div><div class="tag" style="margin-top:8px">New photos</div></div>`,
+ rev:S=>`<div class="ph" style="left:40px;top:30px;height:440px"><div class="ps" style="background:#F6F7FA"><div style="text-align:center;margin-bottom:16px"><div style="width:40px;height:40px;border-radius:50%;background:#2D6CDF;margin:0 auto 4px"></div><b class="sm">Your Practice</b></div><div style="background:#E9EBF0;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:12px;margin-bottom:8px">Thanks for visiting us today! Would you take 30 seconds to share how it went?</div><div style="background:#E9EBF0;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:12px;color:#245DCC;font-weight:600">Leave a review</div><div style="margin-left:auto;width:70%;background:#2D6CDF;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:12px;margin-top:14px">Done, thank you!</div></div></div>
+  <div class="cd" style="left:290px;top:40px;width:430px;padding:20px 24px"><b style="font-size:16px">Reviews</b><div class="tag">One dashboard</div><div class="stars" style="margin:10px 0 4px">★★★★★</div><div class="mu sm" style="margin-bottom:6px">New review request sent after today's visit</div>${["Google","Healthgrades","Vitals","Yelp"].map(x=>`<div class="row"><div class="ic">${ic("rev")}</div><b>${x}</b><span class="r">Monitored</span></div>`).join("")}</div>`,
+ loc:S=>`<div class="win" style="left:30px;top:0;width:700px;height:480px"><div style="padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;border:1px solid #DDE2EA;border-radius:999px;padding:10px 18px;box-shadow:0 2px 6px rgba(12,20,36,.06)">${ic("loc").replace("<svg",'<svg width="16" height="16" fill="none" stroke="#8B95A7" stroke-width="2"')}<span>${S.q}</span></div></div><div class="mapbg" style="height:150px;margin:0 22px;border-radius:12px"><span class="road" style="left:-10px;top:60px;width:120%;height:12px;transform:rotate(-4deg)"></span><span class="road" style="left:40%;top:-10px;width:12px;height:180px"></span><span class="pin" style="left:30%;top:40px"></span><span class="pin g" style="left:62%;top:30px"></span><span class="pin g" style="left:78%;top:90px"></span></div><div style="padding:10px 22px">${[1,2,3].map(i=>`<div style="display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;margin-bottom:6px;${i===1?"border:2px solid #2D6CDF;background:#F5F9FF":"border:1px solid #EEF1F5"}"><span style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;${i===1?"background:#2D6CDF;color:#fff":"background:#EDF0F5;color:#8B95A7"}">${i}</span><div style="flex:1">${i===1?`<b>Your Practice</b><div class="mu sm">${S.cat} · Open · Book online</div>`:'<div class="sk" style="width:40%"></div><div class="sk" style="width:60%"></div>'}</div>${i===1?'<span class="bt" style="padding:6px 12px;font-size:12px">Call</span>':""}</div>`).join("")}</div></div>`,
+ kw:S=>`<div class="win" style="left:30px;top:0;width:700px;height:480px">${tb("yourpractice.com/"+S.slug)}<div style="padding:30px 36px"><div class="tag" style="margin-bottom:6px">Service page</div><div class="h1" style="font-size:34px"><span class="hl">${S.tr}</span> in <span class="hl">Your City</span></div><p class="mu" style="max-width:520px">Looking for a <span class="hl">${S.kw[1]}</span> near you? Our team offers ${S.kw[0].toLowerCase()} with ...</p><div class="sk" style="width:90%"></div><div class="sk" style="width:84%"></div><div class="sk" style="width:70%"></div><div style="display:flex;gap:10px;margin-top:26px"><span class="chip">Page title</span><span class="chip">Headings</span><span class="chip">Meta description</span><span class="chip">Local terms</span></div></div></div>`,
+ blog:S=>[S.b1,S.b2].map((t,i)=>`<div class="cd" style="left:${60+i*330}px;top:${30+i*20}px;width:310px;height:390px;padding:0;overflow:hidden"><div style="height:170px;background:linear-gradient(${150+i*40}deg,#CFE0FB,#E7F0FE)"></div><div style="padding:18px 20px"><div class="tag">Article · This month</div><b style="display:block;font-size:18px;line-height:1.2;margin:6px 0 10px;letter-spacing:-.01em">${t}</b><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div></div>`).join("")+`<div class="chips" style="left:60px;top:458px"><span class="chip"><span class="ck"></span>2 new posts a month</span><span class="chip"><span class="ck"></span>Written for Google and AI answers</span></div>`,
+ cite:S=>`<div class="cd" style="left:130px;top:0;width:500px;height:490px;padding:10px 24px">${["Google Business Profile","Apple Maps","Bing Places","Healthgrades","Vitals","Yelp","Facebook"].map(x=>`<div class="row" style="padding:10px 0"><b style="flex:1">${x}</b><span class="tag">Name</span><span class="ck"></span><span class="tag">Address</span><span class="ck"></span><span class="tag">Phone</span><span class="ck"></span></div>`).join("")}<div class="mu sm" style="padding-top:8px">and more, 60+ directories in all</div></div>`,
+ ins:S=>`<div class="cd" style="left:80px;top:0;width:600px;height:480px;padding:24px 28px"><div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:18px">Monthly SEO insights</b><span class="tag">Sample report</span></div><svg viewBox="0 0 540 180" style="width:100%;height:180px;margin:14px 0"><path d="M0 170H540" stroke="#EEF1F5"/><path d="M0 120H540M0 70H540M0 20H540" stroke="#F3F5F9"/><path d="M0 150 L90 140 L180 128 L270 110 L360 96 L450 70 L540 48 L540 170 L0 170Z" fill="#E7F0FE"/><path d="M0 150 L90 140 L180 128 L270 110 L360 96 L450 70 L540 48" fill="none" stroke="#2D6CDF" stroke-width="3"/><circle cx="540" cy="48" r="5" fill="#2D6CDF"/></svg><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${[["Rankings","Where you show up for your top searches"],["Traffic","Where your visitors came from"],["Next month","What we'll work on next"]].map(([a,b])=>`<div style="background:#F6F7FA;border-radius:12px;padding:14px"><b>${a}</b><div class="mu sm">${b}</div></div>`).join("")}</div></div>`,
+ ads:S=>`<div class="win" style="left:30px;top:0;width:700px;height:480px"><div style="padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;border:1px solid #DDE2EA;border-radius:999px;padding:10px 18px">${ic("loc").replace("<svg",'<svg width="16" height="16" fill="none" stroke="#8B95A7" stroke-width="2"')}<span>${S.aq}</span></div></div><div style="margin:0 22px;padding:18px 20px;border:2px solid #2D6CDF;border-radius:14px;background:#F5F9FF"><div class="sm"><b>Sponsored</b></div><div class="mu sm">yourpractice.com/${S.slug}</div><div style="font-size:20px;color:#1A47B8;margin:4px 0">${S.tr} | Your Practice</div><div class="mu sm">Book a visit online with a local specialist.</div><div style="display:flex;gap:8px;margin-top:12px"><span class="chip" style="padding:5px 12px">Book a visit</span><span class="chip" style="padding:5px 12px">Call now</span><span class="chip" style="padding:5px 12px">Insurance</span></div></div><div style="padding:18px 22px">${[1,2].map(()=>'<div style="margin-bottom:18px"><div class="sk" style="width:30%"></div><div class="sk" style="width:55%;height:12px"></div><div class="sk" style="width:80%"></div></div>').join("")}</div></div>`,
+ trk:S=>`<div class="cd" style="left:40px;top:0;width:680px;height:480px;padding:24px 28px"><div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:18px">From click to booked visit</b><span class="tag">Sample data</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0">${[["Ad clicks","100%"],["Calls & forms","60%"],["Booked visits","34%"]].map(([a,w],i)=>`<div><div class="mu sm">${a}</div><div style="height:72px;border-radius:12px;background:#2D6CDF;opacity:${1-i*.25};width:${w};margin-top:6px"></div></div>`).join("")}</div>${[["Google Ads","Call","Booked"],["Google Ads","Form","Booked"],["Google Search","Call","Lead"],["Google Ads","Form","Lead"]].map(([s,t,r])=>`<div class="row"><div class="ic">${ic(t==="Call"?"trk":"form")}</div><b>${s}</b><span class="mu sm">${t}</span><span class="r" style="color:${r==="Booked"?"#4D7C0F":"#245DCC"}">${r}</span></div>`).join("")}</div>`,
+ land:S=>`<div class="cd" style="left:0;top:150px;width:250px;padding:16px 18px"><div class="sm"><b>Sponsored</b></div><div style="color:#1A47B8;font-size:16px;margin:4px 0">${S.tr} | Your Practice</div><div class="mu sm">Book a visit online.</div></div><svg viewBox="0 0 60 20" style="left:254px;top:218px;width:60px;height:20px"><path d="M2 10h50M44 3l8 7-8 7" fill="none" stroke="#2D6CDF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="win" style="left:320px;top:0;width:430px;height:480px">${tb("yourpractice.com/"+S.slug)}<div style="padding:24px 26px"><div class="tag">Made for this ad</div><div class="h1" style="font-size:28px;margin-top:4px">${S.tr}</div><p class="mu sm">One page, one treatment, one next step.</p>${["What to expect","Insurance and cost","Meet your provider"].map(x=>`<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span class="ck"></span>${x}</div>`).join("")}<div style="border:1px solid #E3E8EF;border-radius:14px;padding:14px;margin-top:16px"><div style="border:1px solid #E3E8EF;border-radius:8px;padding:8px 10px;color:#8B95A7;font-size:12px;margin-bottom:8px">Full name</div><div style="border:1px solid #E3E8EF;border-radius:8px;padding:8px 10px;color:#8B95A7;font-size:12px;margin-bottom:10px">Mobile phone</div><span class="bt" style="display:block;text-align:center">Request a consultation</span></div></div></div>`,
+ qtr:S=>`<div class="cd" style="left:90px;top:50px;width:260px;padding:0;overflow:hidden;text-align:center"><div style="background:#2D6CDF;color:#fff;padding:12px;font-weight:600">Every quarter</div><div style="font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1.2;padding:16px 0 0">Q1</div><div class="mu" style="padding-bottom:22px">Strategy review</div></div>
+  <div class="cd" style="left:380px;top:50px;width:320px;padding:10px 24px"><b style="display:block;padding:10px 0 4px">Agenda</b>${["Results this quarter","What's working","Next quarter's plan","Budget and priorities"].map((x,i)=>`<div class="row"><span style="width:26px;height:26px;border-radius:50%;background:#E7F0FE;color:#245DCC;display:grid;place-items:center;font-weight:700;font-size:12px">${i+1}</span>${x}</div>`).join("")}</div>`
+};
+let drawn="";const sel=new Set();let spec="vein",bud=3000,cur="web";
+try{const s=JSON.parse(localStorage.getItem("imd-build2")||"null");if(s){(s.sel||[]).forEach(x=>ITEMS.some(i=>i.id===x&&i.t>0)&&sel.add(x));if(SPECS[s.spec])spec=s.spec;if(s.bud)bud=s.bud}}catch(e){}
+const store=()=>{try{localStorage.setItem("imd-build2",JSON.stringify({sel:[...sel],spec,bud}))}catch(e){}};
+const has=id=>{const it=ITEMS.find(i=>i.id===id);return it.t===0||sel.has(id)};
+const tierFull=t=>ITEMS.filter(i=>i.t===t).every(i=>sel.has(i.id));
+function price(){
+ let best=null;
+ for(let T=0;T<4;T++){
+  let ok=true;for(let k=1;k<=T;k++)if(!tierFull(k))ok=false;
+  if(!ok)break;
+  const extra=ITEMS.filter(i=>i.t>T&&sel.has(i.id));
+  const c=TIERS[T].p+extra.reduce((a,i)=>a+i.a,0);
+  if(!best||c<best.c)best={c,T,extra};
+ }
+ return best;
+}
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let shown=500,anim=0;
+function tween(to){cancelAnimationFrame(anim);if(reduce){shown=to;$("bp").textContent=fmt(to);return}const f=shown,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);shown=Math.round(f+(to-f)*e);$("bp").textContent=fmt(shown);if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+
+function buildTiers(){
+ $("tiers").innerHTML=TIERS.map((T,t)=>{
+  const its=ITEMS.filter(i=>i.t===t);
+  const head=t===0?`<div class="tierh"><h2>Essentials</h2><span class="num">${fmt(T.p)}/mo</span></div><p class="lead">${T.lead}</p><p class="small" style="margin:-8px 0 16px"><s>${fmt(T.s)} setup</s> waived · ${T.d}</p>`
+   :`<div class="tierh"><h2>Add ${T.n}</h2></div><p class="lead">${T.lead}</p><div class="pk"><p><b>${T.n} package · <span class="num">${fmt(T.p)}/mo</span> all in</b>${T.d}: all ${its.length} items below${t>1?", plus every item above":""}.</p><button type="button" class="btn" data-pkg="${t}"></button></div>`;
+  const rows=its.map(i=>`<div class="it" data-it="${i.id}" id="it-${i.id}"><span class="ix">${ic(i.id)}</span><div><b>${i.n}</b><p>${i.d}</p></div><div class="ctl">${t===0?'<span class="inc">Included</span>':`<button type="button" class="tog" data-tog="${i.id}"></button>`}</div>${i.id==="ads"?`<div class="budget" id="budget"><div class="small">Your monthly ad budget</div><div class="big num" id="bud"></div><input class="range" id="rng" type="range" min="1000" max="15000" step="500" aria-label="Monthly Google Ads budget"><div class="small">Paid to Google, not part of your InflowMD price. <span class="ph-n">Billing to confirm</span></div></div>`:""}</div>`).join("");
+  const note=t===1?`<p class="small" style="margin:0 0 14px">Add single items or the whole package. Packages always cost less. <span class="ph-n">Single-item prices are placeholders</span></p>`:"";
+  return `<section class="sec" data-a="${its[0].id}">${head}${note}${rows}</section>`;
+ }).join("");
+}
+function render(){
+ const S=SPECS[spec],P=price();
+ $("specs").innerHTML=Object.entries(SPECS).map(([k,v])=>`<button type="button" class="sp" data-spec="${k}" aria-pressed="${k===spec}">${v.n}</button>`).join("");
+ document.querySelectorAll("[data-tog]").forEach(b=>{const i=ITEMS.find(x=>x.id===b.dataset.tog),on=sel.has(i.id);b.setAttribute("aria-pressed",on);b.textContent=on?"Added":`Add +${fmt(i.a)}/mo`});
+ document.querySelectorAll("[data-pkg]").forEach(b=>{const t=+b.dataset.pkg;let full=true;for(let k=1;k<=t;k++)if(!tierFull(k))full=false;b.dataset.full=full;b.className=full?"btn ghost":"btn";b.textContent=full?"Package added · Remove":`Add package`});
+ const ads=sel.has("ads");$("budget").hidden=!ads;$("rng").value=bud;$("bud").textContent=fmt(bud)+"/mo";
+ // bar + summary
+ const name=P.T===0?"Essentials":TIERS[P.T].n+" package";
+ $("bn").textContent=name;$("bs").textContent=P.extra.length?`+ ${P.extra.length} add-on${P.extra.length>1?"s":""} · ${S.n}`:(P.T===0?"Base model · ":"")+S.n;
+ tween(P.c);
+ const rows=[[`${TIERS[P.T].n}${P.T?" package":" (base model)"}`,fmt(TIERS[P.T].p)+"/mo"]].concat(P.extra.map(i=>[i.n.split(":")[0],"+"+fmt(i.a)+'/mo <span class="ph-n">est.</span>']));
+ if(ads)rows.push(["Google Ads budget, paid to Google",fmt(bud)+"/mo"]);
+ rows.push(["Setup fee",`<s>${fmt(TIERS[P.T].s)}</s> waived`],["Commitment","12 months"]);
+ $("sum").innerHTML=rows.map(([a,b])=>`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join("")+`<div class="tot"><dt>Monthly</dt><dd class="num">${fmt(P.c)}/mo</dd></div>`;
+ // strip
+ $("strip").innerHTML=TIERS.map((T,t)=>`<div class="g"><span>${T.n}</span>${ITEMS.filter(i=>i.t===t).map(i=>`<i class="${has(i.id)?"on":""}${i.id===cur?" cur":""}" title="${i.n}"></i>`).join("")}</div>`).join("");
+ // scenes text depends on spec
+ if(drawn!==spec){$("cv").innerHTML=ITEMS.map(i=>`<div class="sc" data-sc="${i.id}">${SC[i.id](S)}</div>`).join("");drawn=spec}
+ show(cur,true);
+ store();
+}
+function show(id,force){
+ if(!id||(!force&&id===cur))return;cur=id;
+ const i=ITEMS.find(x=>x.id===id);
+ document.querySelectorAll(".sc").forEach(s=>s.classList.toggle("show",s.dataset.sc===id));
+ document.querySelectorAll(".it").forEach(r=>r.classList.toggle("cur",r.dataset.it===id));
+ document.querySelectorAll(".strip i").forEach((d,k)=>d.classList.toggle("cur",ITEMS[k].id===id));
+ $("ct").textContent=i.t===0?"Essentials · base model":TIERS[i.t].n;
+ $("cn").textContent=i.n;
+ const st=$("cs");
+ if(i.t===0){st.className="st in";st.textContent="Included"}
+ else if(sel.has(id)){st.className="st add";st.textContent="Added"}
+ else{st.className="st";st.textContent="Not added yet"}
+}
+document.addEventListener("click",e=>{
+ const sp=e.target.closest("[data-spec]");if(sp&&sp!==document.documentElement){spec=sp.dataset.spec;render();return}
+ const tg=e.target.closest("[data-tog]");if(tg){const id=tg.dataset.tog;sel.has(id)?sel.delete(id):sel.add(id);cur=id;render();return}
+ const pk=e.target.closest("[data-pkg]");if(pk){const t=+pk.dataset.pkg;const its=ITEMS.filter(i=>i.t>0&&i.t<=t);if(pk.dataset.full==="true")ITEMS.filter(i=>i.t===t).forEach(i=>sel.delete(i.id));else its.forEach(i=>sel.add(i.id));cur=ITEMS.find(i=>i.t===t).id;render();return}
+ const it=e.target.closest(".it");if(it&&!e.target.closest(".budget"))show(it.dataset.it);
+});
+buildTiers();
+$("rng").addEventListener("input",e=>{bud=+e.target.value;$("bud").textContent=fmt(bud)+"/mo";const d=[...$("sum").querySelectorAll("dt")].find(x=>x.textContent.startsWith("Google Ads budget"));if(d)d.nextElementSibling.textContent=fmt(bud)+"/mo";store()});
+$("go").addEventListener("click",()=>$("s-save").scrollIntoView({behavior:reduce?"auto":"smooth"}));
+$("form").addEventListener("submit",e=>{e.preventDefault();$("donetxt").textContent=`${$("bn").textContent} for ${$("f-pr").value.trim()}, ${$("bp").textContent}/mo. In the live version this goes straight to InflowMD, and you get a copy by email.`;$("savebox").classList.add("saved")});
+$("edit").addEventListener("click",()=>{$("savebox").classList.remove("saved");$("tiers").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+// scroll: the item row crossing the middle of the screen drives the stage
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.it||en.target.dataset.a;if(id)show(id)}})},{rootMargin:"-50% 0px -49% 0px"});
+document.querySelectorAll(".it,.sec[data-a]").forEach(el=>io.observe(el));
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;$("prog").style.transform=`scaleX(${h>0?scrollY/h:0})`};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const cvw=$("cvw"),cv=$("cv");
+const fit=()=>{const k=Math.min(cvw.clientWidth/800,cvw.clientHeight/540);cv.style.transform=`translate(-50%,-50%) scale(${Math.max(k,.1)})`};
+const ro=new ResizeObserver(fit);ro.observe(cvw);fit();
+render();
+}
+</script>
+</body>
+</html>
