@@ -5,12 +5,14 @@
  * Shared by the audit tool and the /pitch presentation deck.
  */
 
-/** 0–49 red, 50–89 amber, 90–100 green — exactly the bands PSI uses. */
+/** 0–49 red, 50–89 amber, 90–100 green — exactly the bands PSI uses.
+ *  Returned as CSS variables so a page can retune the shades for a light
+ *  background (the open /audit page does); the fallbacks are PSI's own. */
 export function gaugeColor(score: number | null): string {
-  if (score === null) return "rgba(255,255,255,0.3)";
-  if (score >= 90) return "#0cce6b";
-  if (score >= 50) return "#ffa400";
-  return "#ff4e42";
+  if (score === null) return "var(--g-none, rgba(255,255,255,0.3))";
+  if (score >= 90) return "var(--g-good, #0cce6b)";
+  if (score >= 50) return "var(--g-mid, #ffa400)";
+  return "var(--g-bad, #ff4e42)";
 }
 
 export function Gauge({
@@ -56,7 +58,12 @@ export function Gauge({
             cy="60"
             r={radius}
             strokeWidth="8"
-            stroke={score === null ? "rgba(255,255,255,0.12)" : `${color}29`}
+            style={{
+              stroke:
+                score === null
+                  ? "var(--g-track, rgba(255,255,255,0.12))"
+                  : `color-mix(in srgb, ${color} 16%, transparent)`,
+            }}
             fill="none"
           />
           <circle
@@ -64,7 +71,7 @@ export function Gauge({
             cy="60"
             r={radius}
             strokeWidth="8"
-            stroke={color}
+            style={{ stroke: color }}
             fill="none"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -75,7 +82,7 @@ export function Gauge({
           <div className="absolute inset-0 flex items-center justify-center">
             <span
               className={`font-extrabold tabular-nums ${valueClass}`}
-              style={{ color: score === null ? "rgba(255,255,255,0.4)" : color }}
+              style={{ color: score === null ? "var(--g-none-text, rgba(255,255,255,0.4))" : color }}
             >
               {score === null ? "—" : score}
             </span>

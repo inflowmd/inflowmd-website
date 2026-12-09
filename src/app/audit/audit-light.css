@@ -1,0 +1,391 @@
+/* Open /audit page in the homepage's design language (src/app/_home/home.css).
+   Everything is scoped under .audit-light, which only src/app/audit/page.tsx
+   renders, so the conference build at /audit/conference keeps its dark booth
+   look. BoothClient reads its colors from the --a-* and --g-* variables set
+   here; the Tailwind white-alpha classes it uses for the dark booth are mapped
+   onto the homepage ink and line colors below. */
+
+.audit-light {
+  --bg: #ffffff;
+  --surface: #f3f5f9;
+  --surface-2: #e8ecf3;
+  --ink: #0c1424;
+  --ink-2: #536072;
+  --ink-3: #8b95a7;
+  --line: rgba(12, 20, 36, 0.09);
+  --line-2: rgba(12, 20, 36, 0.18);
+  --blue: #2d6cdf;
+  --blue-deep: #245dcc;
+  --blue-soft: #e7f0fe;
+  --ok: #84b83b;
+  --green-ink: #4d7c0f;
+  --warn-ink: #b45309;
+  --bad-ink: #c7343a;
+  --shadow: 0 1px 2px rgba(12, 20, 36, 0.05), 0 12px 40px -12px rgba(12, 20, 36, 0.18);
+  --shadow-lg: 0 2px 4px rgba(12, 20, 36, 0.04), 0 40px 80px -30px rgba(12, 30, 70, 0.35);
+  --font: var(--font-geist), "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* BoothClient hooks */
+  --a-bg: var(--bg);
+  --a-accent: var(--blue);
+  --a-card: var(--bg);
+  --a-line: var(--line);
+  --a-dot: rgba(12, 20, 36, 0.14);
+  --g-good: #22915c;
+  --g-mid: #e0692a;
+  --g-bad: #d93a40;
+  --g-none: var(--ink-3);
+  --g-none-text: var(--ink-3);
+  --g-track: var(--surface-2);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-top: 64px; /* the fixed site navbar */
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .audit-light {
+    --bg: #08090d;
+    --surface: #12151b;
+    --surface-2: #1a1e26;
+    --ink: #f2f4f8;
+    --ink-2: #a3adbd;
+    --ink-3: #6c7688;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.18);
+    --blue: #4c8dff;
+    --blue-deep: #7aa9ff;
+    --blue-soft: rgba(76, 141, 255, 0.14);
+    --ok: #8dc63f;
+    --green-ink: #a9d86e;
+    --warn-ink: #fcd34d;
+    --bad-ink: #f87171;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+    --a-card: var(--surface);
+    --a-dot: rgba(255, 255, 255, 0.2);
+    --g-good: #30c27f;
+    --g-mid: #ff9150;
+    --g-bad: #ff5a5f;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- type ---------- */
+
+.audit-light h1,
+.audit-light h2,
+.audit-light h3 {
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.audit-light .font-extrabold,
+.audit-light .font-bold {
+  font-weight: 600;
+}
+.audit-light .font-extrabold {
+  letter-spacing: -0.02em;
+}
+/* Booth eyebrows -> homepage eyebrow (blue mono caps). */
+.audit-light .tracking-\[0\.22em\] {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+/* ---------- text colors ---------- */
+
+.audit-light .text-white,
+.audit-light .text-white\/90,
+.audit-light .text-white\/85,
+.audit-light .text-white\/80 {
+  color: var(--ink);
+}
+.audit-light .text-white\/70,
+.audit-light .text-white\/60,
+.audit-light .text-white\/55,
+.audit-light .text-white\/50,
+.audit-light .text-white\/45 {
+  color: var(--ink-2);
+}
+.audit-light .text-white\/40,
+.audit-light .text-white\/35,
+.audit-light .text-white\/30,
+.audit-light .text-white\/25 {
+  color: var(--ink-3);
+}
+.audit-light .hover\:text-white:hover {
+  color: var(--ink);
+}
+.audit-light .placeholder\:text-white\/25::placeholder,
+.audit-light .placeholder\:text-white\/30::placeholder {
+  color: var(--ink-3);
+}
+.audit-light .text-\[\#081C34\] {
+  color: #fff;
+}
+.audit-light .text-\[\#84B83B\] {
+  color: var(--green-ink);
+}
+.audit-light .text-amber-300 {
+  color: var(--warn-ink);
+}
+.audit-light .text-red-400 {
+  color: var(--bad-ink);
+}
+.audit-light .decoration-white\/25 {
+  text-decoration-color: var(--line-2);
+}
+
+/* ---------- borders, fills ---------- */
+
+.audit-light .border-white\/10,
+.audit-light .border-white\/12,
+.audit-light .border-white\/15 {
+  border-color: var(--line);
+}
+.audit-light .border-white\/20 {
+  border-color: var(--line-2);
+}
+.audit-light .border-white\/60 {
+  border-color: var(--blue);
+}
+.audit-light .hover\:border-white\/30:hover,
+.audit-light .hover\:border-white\/40:hover,
+.audit-light .focus\:border-white\/30:focus {
+  border-color: var(--ink-3);
+}
+.audit-light .focus\:border-\[\#84B83B\]\/70:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.audit-light .hover\:border-\[\#84B83B\]\/40:hover,
+.audit-light .hover\:border-\[\#84B83B\]\/50:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+
+.audit-light .bg-white\/\[0\.02\],
+.audit-light .bg-white\/\[0\.03\],
+.audit-light .bg-white\/\[0\.04\],
+.audit-light .bg-black\/25 {
+  background-color: var(--surface);
+}
+.audit-light .bg-white\/\[0\.06\] {
+  background-color: var(--bg);
+}
+.audit-light .hover\:bg-white\/\[0\.06\]:hover,
+.audit-light .hover\:bg-white\/\[0\.09\]:hover {
+  background-color: var(--surface-2);
+}
+.audit-light .bg-white\/25,
+.audit-light .bg-white\/30 {
+  background-color: var(--ink-3);
+}
+.audit-light .ring-white\/40 {
+  --tw-ring-color: var(--line-2);
+}
+
+/* ---------- shapes: homepage cards and pill buttons ---------- */
+
+.audit-light .rounded-2xl {
+  border-radius: 24px;
+}
+.audit-light .rounded-2xl.border-2 {
+  box-shadow: var(--shadow);
+}
+.audit-light .booth-gauge-card {
+  border-radius: 22px;
+}
+.audit-light button.rounded-lg,
+.audit-light button.rounded-xl:not(.booth-gauge-card),
+.audit-light a.rounded-xl {
+  border-radius: 999px;
+}
+.audit-light .text-\[\#081C34\] {
+  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.08), 0 8px 20px -8px color-mix(in srgb, var(--blue) 60%, transparent);
+}
+.audit-light input.rounded-xl {
+  border-radius: 14px;
+}
+
+/* ---------- booth decoration ---------- */
+
+.audit-light .booth-mesh {
+  display: none;
+}
+.audit-light .booth-sweep-track {
+  background: var(--surface-2);
+}
+.audit-light .booth-sweep-bar {
+  background: var(--blue);
+}
+
+/* ---------- open input screen ---------- */
+
+.audit-light .al-hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(32px, 7vw, 88px) clamp(24px, 4vw, 48px);
+}
+.audit-light .al-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px -20vw auto;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 30%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
+}
+.audit-light .al-eyebrow {
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.audit-light .al-h1 {
+  margin: 18px 0 0;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  max-width: 14ch;
+}
+.audit-light .al-lead {
+  margin: 20px 0 0;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.audit-light .al-form {
+  margin-top: clamp(28px, 4vw, 40px);
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-lg);
+  transition: box-shadow 0.2s;
+}
+.audit-light .al-form:focus-within {
+  box-shadow: 0 0 0 2px var(--blue), var(--shadow-lg);
+}
+.audit-light .al-input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 500 clamp(17px, 1.8vw, 20px) / 1 var(--font);
+}
+.audit-light .al-input::placeholder {
+  color: var(--ink-3);
+}
+.audit-light .al-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font: 500 16px/1 var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.audit-light .al-btn:hover {
+  background: var(--blue-deep);
+}
+.audit-light .al-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.audit-light .al-error {
+  margin: 12px 0 0;
+  min-height: 1.5rem;
+  font-size: 14px;
+  color: var(--warn-ink);
+}
+.audit-light .al-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.audit-light .al-checks {
+  list-style: none;
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+.audit-light .al-check {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--surface);
+}
+.audit-light .al-check-k {
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.audit-light .al-check strong {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.audit-light .al-check > span:last-child {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .audit-light .al-form {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 24px;
+  }
+  .audit-light .al-input {
+    text-align: center;
+  }
+  .audit-light .al-checks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .audit-light {
+    padding-top: 0;
+    background: #fff;
+  }
+}
+
+.audit-light main.min-h-screen {
+  min-height: calc(100vh - 64px);
+}

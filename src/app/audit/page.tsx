@@ -1,5 +1,23 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import BoothClient from "./BoothClient";
+import "./audit-light.css";
+
+// Same self-hosted faces as the homepage, so the page reads as part of it.
+const geist = localFont({
+  src: "../_home/fonts/Geist-latin.woff2",
+  weight: "400 700",
+  variable: "--font-geist",
+  display: "swap",
+});
+const geistMono = localFont({
+  src: "../_home/fonts/GeistMono-latin.woff2",
+  weight: "400 500",
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 /*
   The everyday audit page every "free audit" link on the site points to: one
@@ -22,5 +40,16 @@ export const metadata: Metadata = {
 };
 
 export default function AuditPage() {
-  return <BoothClient variant="open" practices={[]} attendees={[]} />;
+  return (
+    <>
+      <Navbar />
+      <div className={`audit-light ${geist.variable} ${geistMono.variable}`}>
+        <BoothClient variant="open" practices={[]} attendees={[]} />
+      </div>
+      {/* Printing the report should give the report, not the site chrome. */}
+      <div className="booth-no-print">
+        <Footer />
+      </div>
+    </>
+  );
 }

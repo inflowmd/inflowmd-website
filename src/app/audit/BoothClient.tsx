@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import Script from "next/script";
 import type { AuditResult, Check } from "@/types/audit";
 import { Gauge, gaugeColor } from "./Gauge";
@@ -47,8 +46,14 @@ import { missingSpeedFallbackReason } from "@/lib/liveFallback";
    dot in the corner, subtle enough that only the presenter would notice.
    ============================================================ */
 
-const BG = "#081C34";
-const ACCENT = "#84B83B";
+/* Colors resolve through CSS variables so the open /audit page can restyle
+   the same components to the homepage palette (see audit-light.css). The
+   fallbacks are the booth's own colors, so /audit/conference is unchanged. */
+const BG = "var(--a-bg, #081C34)";
+const ACCENT = "var(--a-accent, #84B83B)";
+/** ACCENT (or any color) at a given opacity; 40 == the old `66` hex alpha. */
+const tint = (pct: number, color: string = ACCENT) =>
+  `color-mix(in srgb, ${color} ${pct}%, transparent)`;
 
 type Phase = "input" | "running" | "result" | "no-website" | "browse";
 
@@ -139,9 +144,9 @@ function scrollToSection(key: CategoryKey): void {
 
 /** Google's own wording for the metric bands, colored like the gauges. */
 const SPEED_BAND_STYLE: Record<SpeedBand, { label: string; color: string }> = {
-  good: { label: "Good", color: "#0cce6b" },
-  "needs-improvement": { label: "Needs improvement", color: "#ffa400" },
-  poor: { label: "Poor", color: "#ff4e42" },
+  good: { label: "Good", color: "var(--g-good, #0cce6b)" },
+  "needs-improvement": { label: "Needs improvement", color: "var(--g-mid, #ffa400)" },
+  poor: { label: "Poor", color: "var(--g-bad, #ff4e42)" },
 };
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -415,7 +420,7 @@ function LeadForm({
     return (
       <div
         className="booth-no-print flex h-full flex-col items-center justify-center rounded-2xl border-2 p-6 sm:p-10 text-center"
-        style={{ borderColor: `${ACCENT}66`, background: `${ACCENT}14` }}
+        style={{ borderColor: tint(40), background: tint(8) }}
       >
         <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">Sent to {sentTo}</h2>
         <p className="text-white/70 text-base sm:text-lg mt-2">
@@ -428,7 +433,7 @@ function LeadForm({
   return (
     <div
       className="booth-no-print flex h-full flex-col justify-center rounded-2xl border-2 p-6 sm:p-10"
-      style={{ borderColor: `${ACCENT}66`, background: "rgba(0,0,0,0.25)" }}
+      style={{ borderColor: tint(40), background: "var(--a-card, rgba(0,0,0,0.25))" }}
     >
       <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight text-center">
         Want this report?
@@ -530,7 +535,7 @@ function CallCard() {
   return (
     <div
       className="booth-no-print flex h-full flex-col items-center justify-center rounded-2xl border-2 p-6 sm:p-10 text-center"
-      style={{ borderColor: `${ACCENT}66`, background: "rgba(0,0,0,0.25)" }}
+      style={{ borderColor: tint(40), background: "var(--a-card, rgba(0,0,0,0.25))" }}
     >
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
@@ -592,8 +597,8 @@ const measuredOn = (iso: string) =>
 
 /** Banner accent per verdict tone. */
 const VERDICT_TONE_COLOR: Record<VerdictTone, string> = {
-  critical: "#ff4e42",
-  weak: "#ffa400",
+  critical: "var(--g-bad, #ff4e42)",
+  weak: "var(--g-mid, #ffa400)",
   fine: ACCENT,
 };
 
@@ -610,7 +615,7 @@ function VerdictBanner({ verdict }: { verdict: Verdict | null }) {
   return (
     <div
       className="booth-verdict rounded-2xl border-2 p-6 sm:p-8 mb-8"
-      style={{ borderColor: `${accent}66`, background: `${accent}14` }}
+      style={{ borderColor: tint(40, accent), background: tint(8, accent) }}
     >
       <div
         className="text-[11px] font-bold tracking-[0.22em] uppercase mb-2"
@@ -762,8 +767,8 @@ function StageList({
                           className="inline-block w-3 h-3 rounded-full shrink-0"
                           style={{
                             background: unresolvedFail
-                              ? "rgba(255,255,255,0.18)"
-                              : "rgba(255,255,255,0.22)",
+                              ? "var(--a-dot, rgba(255,255,255,0.18))"
+                              : "var(--a-dot, rgba(255,255,255,0.22))",
                           }}
                         />
                       )}
@@ -894,7 +899,7 @@ function ComparisonBlock({ their }: { their: AuditResult }) {
     return (
       <div
         className="mb-10 rounded-2xl border-2 p-6 sm:p-8 text-center"
-        style={{ borderColor: "rgba(255,255,255,0.12)", background: "rgba(0,0,0,0.2)" }}
+        style={{ borderColor: "var(--a-line, rgba(255,255,255,0.12))", background: "var(--a-card, rgba(0,0,0,0.2))" }}
       >
         <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">
           Want to see what a passing score looks like?
@@ -966,7 +971,7 @@ function ComparisonBlock({ their }: { their: AuditResult }) {
   };
 
   return (
-    <div className="mb-10 rounded-2xl border-2 p-6 sm:p-8" style={{ borderColor: `${ACCENT}55` }}>
+    <div className="mb-10 rounded-2xl border-2 p-6 sm:p-8" style={{ borderColor: tint(33) }}>
       <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/40 mb-6 text-center">
         Same test · measured just now
       </div>
@@ -1068,7 +1073,7 @@ function ComparisonBlock({ their }: { their: AuditResult }) {
  *  (picker, browse grid, no-website state) so the design language matches. */
 function MeshBg() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+    <div className="booth-mesh absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
       <div
         className="mesh-blob-1 absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full opacity-25"
         style={{
@@ -1627,7 +1632,7 @@ export default function BoothClient({
 
           <div
             className="rounded-2xl border-2 p-6 sm:p-10 text-center"
-            style={{ borderColor: `${ACCENT}66`, background: "rgba(0,0,0,0.25)" }}
+            style={{ borderColor: tint(40), background: "var(--a-card, rgba(0,0,0,0.25))" }}
           >
             <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/40 mb-3">
               Finding
@@ -1756,24 +1761,21 @@ export default function BoothClient({
         )}
 
         <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
-          <div className="flex items-center justify-between gap-4 mb-8">
-            {isOpen ? (
-              <Link href="/" aria-label="InflowMD home">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/inflowmd-final.png" alt="InflowMD" className="h-8 sm:h-9 w-auto" />
-              </Link>
-            ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
+          {/* The open page sits under the site's own navbar, which already
+              carries the logo and the way home. */}
+          {!isOpen && (
+            <div className="flex items-center justify-between gap-4 mb-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/inflowmd-final.png"
                 alt="InflowMD"
                 className="h-8 sm:h-9 w-auto"
               />
-            )}
-            <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/40">
-              Site Audit
+              <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/40">
+                Site Audit
+              </div>
             </div>
-          </div>
+          )}
 
           {phase === "running" ? (
             <div className="py-16">
@@ -1831,17 +1833,16 @@ export default function BoothClient({
               )}
             </div>
           ) : isOpen ? (
-            <div className="py-4 sm:py-10">
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl">
-                See how your website really performs
-              </h1>
-              <p className="text-white/60 text-base sm:text-xl mt-4 mb-8 max-w-2xl leading-snug">
+            <div className="al-hero">
+              <div className="al-eyebrow">Free site audit</div>
+              <h1 className="al-h1">See how your website really performs.</h1>
+              <p className="al-lead">
                 Enter your practice&rsquo;s website for a free audit of speed, search
                 visibility and AI readiness. Speed is measured by Google PageSpeed
-                Insights &mdash; the same test Google runs on every site.
+                Insights, the same test Google runs on every site.
               </p>
               <form
-                className="flex flex-col sm:flex-row gap-3"
+                className="al-form"
                 onSubmit={(e) => {
                   e.preventDefault();
                   // Always measure now: the pre-run cache holds conference
@@ -1864,23 +1865,55 @@ export default function BoothClient({
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   placeholder="yourpractice.com"
-                  className="flex-1 min-w-0 rounded-xl bg-white/[0.06] border border-white/15 px-5 py-5 text-xl sm:text-2xl text-white placeholder:text-white/30 outline-none focus:border-[#84B83B]/70"
+                  className="al-input"
                 />
-                <button
-                  type="submit"
-                  className="rounded-xl px-8 py-5 font-extrabold text-lg sm:text-xl text-[#081C34] transition-opacity hover:opacity-90"
-                  style={{ background: ACCENT, minHeight: 56 }}
-                >
+                <button type="submit" className="al-btn">
                   Run free audit
+                  <svg viewBox="0 0 14 14" aria-hidden>
+                    <path
+                      d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </form>
               {/* Fixed-height slot so a validation message never shifts the page. */}
-              <p className="mt-3 min-h-[1.5rem] text-amber-300 text-sm" role="alert">
+              <p className="al-error" role="alert">
                 {error ?? ""}
               </p>
-              <p className="mt-6 text-white/40 text-sm">
+              <p className="al-note">
                 Takes about a minute. No sign-up needed to see your results.
               </p>
+
+              <ul className="al-checks" aria-label="What the audit checks">
+                {[
+                  {
+                    k: "Speed",
+                    t: "How fast is it?",
+                    d: "Google loads your site on a simulated phone and times every element.",
+                  },
+                  {
+                    k: "Search",
+                    t: "Can patients find you?",
+                    d: "The titles, descriptions and headings that decide how you show up in search.",
+                  },
+                  {
+                    k: "AI",
+                    t: "Is it ready for AI?",
+                    d: "Whether Google and AI assistants can tell exactly who you are and what you treat.",
+                  },
+                ].map((c) => (
+                  <li key={c.k} className="al-check">
+                    <span className="al-check-k">{c.k}</span>
+                    <strong>{c.t}</strong>
+                    <span>{c.d}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : (
             <>
@@ -2045,7 +2078,7 @@ export default function BoothClient({
               type="button"
               onClick={() => window.print()}
               className="rounded-lg border px-4 text-sm font-bold transition-colors"
-              style={{ minHeight: 44, borderColor: `${ACCENT}66`, color: ACCENT }}
+              style={{ minHeight: 44, borderColor: tint(40), color: ACCENT }}
             >
               Download report
             </button>
@@ -2055,7 +2088,7 @@ export default function BoothClient({
               className="rounded-lg border border-white/15 px-4 text-sm font-bold text-white/70 hover:text-white hover:border-white/40 transition-colors"
               style={{ minHeight: 44 }}
             >
-              Esc — New
+              {isOpen ? "New audit" : "Esc — New"}
             </button>
           </div>
         </div>
@@ -2140,7 +2173,7 @@ export default function BoothClient({
               score: byKey.speed.score,
               text: "Rebuild on a modern stack — target under 3 seconds on mobile",
               icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ color: ACCENT }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
                   <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               ),
@@ -2150,7 +2183,7 @@ export default function BoothClient({
               score: byKey.ai.score,
               text: "Add medical practice schema so Google and AI know exactly who you are",
               icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ color: ACCENT }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
                   <path d="M7 8 3 12l4 4" />
                   <path d="m17 8 4 4-4 4" />
                   <path d="m14 4-4 16" />
@@ -2162,7 +2195,7 @@ export default function BoothClient({
               score: byKey.patientsFind.score,
               text: "Fix titles, descriptions, and headings so patients find you in search",
               icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ color: ACCENT }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden>
                   <circle cx="11" cy="11" r="7" />
                   <path d="m21 21-4.3-4.3" />
                 </svg>
@@ -2217,7 +2250,7 @@ export default function BoothClient({
             as another finding. */}
         <div
           className="mt-10 mb-8 rounded-2xl border-2 p-6 sm:p-9"
-          style={{ borderColor: `${ACCENT}66`, background: `${ACCENT}14` }}
+          style={{ borderColor: tint(40), background: tint(8) }}
         >
           <div
             className="text-[11px] font-bold tracking-[0.22em] uppercase mb-3"
@@ -2260,7 +2293,7 @@ export default function BoothClient({
           <div className="mb-8">
             <div
               className="rounded-2xl border-2 p-6 sm:p-8"
-              style={{ borderColor: `${ACCENT}66`, background: `${ACCENT}14` }}
+              style={{ borderColor: tint(40), background: tint(8) }}
             >
               <div
                 className="text-[11px] font-bold tracking-[0.22em] uppercase mb-3"
