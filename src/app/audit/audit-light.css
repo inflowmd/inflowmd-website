@@ -90,8 +90,9 @@
 .audit-light .font-extrabold {
   letter-spacing: -0.02em;
 }
-/* Booth eyebrows -> homepage eyebrow (blue mono caps). */
-.audit-light .tracking-\[0\.22em\] {
+/* Booth eyebrows -> homepage eyebrow (blue mono caps). Doubled class so it
+   outranks the text-white/40 mapping below whatever order the CSS lands in. */
+.audit-light .tracking-\[0\.22em\].tracking-\[0\.22em\] {
   font-family: var(--mono);
   font-size: 12.5px;
   font-weight: 500;
@@ -388,4 +389,13 @@
 
 .audit-light main.min-h-screen {
   min-height: calc(100vh - 64px);
+}
+
+/* Report header: on a phone the buttons drop under the practice name rather
+   than squeezing it into an ellipsis. */
+.audit-light .booth-screen-header {
+  flex-wrap: wrap;
+}
+.audit-light .booth-screen-header > .min-w-0 {
+  flex: 1 1 260px;
 }
