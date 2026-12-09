@@ -9,7 +9,7 @@ import BoothClient from "./BoothClient";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.inflowmd.com"),
-  title: "Free Website Audit — InflowMD",
+  title: "Free Website Audit",
   description:
     "Enter your practice's website for a free audit of speed, search visibility and AI readiness.",
   alternates: { canonical: "https://www.inflowmd.com/audit" },

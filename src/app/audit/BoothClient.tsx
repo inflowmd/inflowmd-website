@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import type { AuditResult, Check } from "@/types/audit";
 import { Gauge, gaugeColor } from "./Gauge";
@@ -1756,12 +1757,19 @@ export default function BoothClient({
 
         <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
           <div className="flex items-center justify-between gap-4 mb-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/inflowmd-final.png"
-              alt="InflowMD"
-              className="h-8 sm:h-9 w-auto"
-            />
+            {isOpen ? (
+              <Link href="/" aria-label="InflowMD home">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/inflowmd-final.png" alt="InflowMD" className="h-8 sm:h-9 w-auto" />
+              </Link>
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src="/inflowmd-final.png"
+                alt="InflowMD"
+                className="h-8 sm:h-9 w-auto"
+              />
+            )}
             <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-white/40">
               Site Audit
             </div>
@@ -1836,7 +1844,9 @@ export default function BoothClient({
                 className="flex flex-col sm:flex-row gap-3"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void runLive(urlInput);
+                  // Always measure now: the pre-run cache holds conference
+                  // snapshots, and a visitor here wants today's numbers.
+                  void runLive(urlInput, { force: true });
                 }}
               >
                 <label htmlFor="audit-url" className="sr-only">
