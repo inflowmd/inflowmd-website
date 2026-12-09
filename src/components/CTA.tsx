@@ -10,7 +10,7 @@ export default function CTA() {
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
         <FadeIn>
-          <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-3">
+          <p className="im-label im-label-dark mb-3">
             Let&apos;s Get Started
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5">

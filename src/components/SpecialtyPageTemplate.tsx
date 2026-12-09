@@ -78,7 +78,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <FadeIn>
-            <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-4">
+            <p className="im-label im-label-dark mb-4">
               {label}
             </p>
           </FadeIn>
@@ -120,7 +120,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-12 sm:mb-16">
-              <p className="text-red-400 font-bold text-sm tracking-[0.2em] uppercase mb-6">
+              <p className="im-label mb-6 [--lbl-bg:rgba(248,113,113,0.14)] [--lbl-ink:#fca5a5]">
                 Wake Up Call
               </p>
               <div className="relative inline-block">
@@ -166,7 +166,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
             <FadeIn>
               <div className="text-center mb-10 sm:mb-14 max-w-3xl mx-auto">
-                <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-3">
+                <p className="im-label mb-3">
                   {approach.eyebrow}
                 </p>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-extrabold text-dark leading-[1.15] mb-5">
@@ -193,7 +193,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
                         <span className="w-7 h-7 rounded-full bg-accent text-white font-bold text-xs flex items-center justify-center">
                           {i + 1}
                         </span>
-                        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-accent">
+                        <span className="im-label">
                           {stage.label}
                         </span>
                       </div>
@@ -225,7 +225,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-12">
-              <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-2">
+              <p className="im-label mb-2">
                 How We Solve It
               </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-dark">
@@ -258,7 +258,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-12">
-              <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-2">
+              <p className="im-label im-label-dark mb-2">
                 How It Works
               </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
@@ -351,7 +351,7 @@ export default function SpecialtyPageTemplate({ data }: { data: SpecialtyData })
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <FadeIn>
             <div className="text-center mb-10">
-              <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-2">
+              <p className="im-label mb-2">
                 FAQ
               </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark">

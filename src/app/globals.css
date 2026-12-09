@@ -25,6 +25,41 @@ body {
   overflow-x: hidden;
 }
 
+/* Small labels ("eyebrows"): one style sitewide, matched to the pills on
+   /audit (Clayton, Dec 9: no typewriter look). Google Sans, uppercase, in a
+   soft pill. A section on a dark or tinted background sets --lbl-bg and
+   --lbl-ink; .im-label-dark is the dark version for plain pages. */
+:root {
+  --font-label: var(--font-gsans), "Google Sans Flex", "Google Sans", Roboto, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.im-label,
+.ifx .eyebrow,
+.ifx .spec-k,
+.ifx .sb-k,
+.ifx .sx-k,
+.iwork .eyebrow,
+.isol .head .label {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  width: fit-content;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--lbl-bg, #e8f0fe);
+  color: var(--lbl-ink, #0b2a6b);
+  font: 500 14px/1 var(--font-label);
+  font-optical-sizing: auto;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.im-label-dark {
+  --lbl-bg: rgba(76, 141, 255, 0.16);
+  --lbl-ink: #d3e3fd;
+}
+
 /* Mesh gradient animation for hero */
 @keyframes meshMove1 {
   0%, 100% { transform: translate(0, 0) scale(1); }

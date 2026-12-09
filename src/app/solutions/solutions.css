@@ -14,6 +14,7 @@
     --ink:#F3F4F6; --ink-2:#A1A8B5; --ink-3:#646B78;
     --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
     --accent:#6A9EFF; --accent-soft:rgba(106,158,255,.12);
+    --lbl-bg:rgba(76,141,255,.16); --lbl-ink:#D3E3FD;
     --ok:#8DC63F; --ok-soft:rgba(141,198,63,.12); --star:#FFB938;
     --sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
     --sh-lg:0 1px 2px rgba(0,0,0,.4),0 30px 60px -28px rgba(0,0,0,.8);

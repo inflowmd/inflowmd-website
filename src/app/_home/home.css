@@ -29,7 +29,8 @@
   --blush:#FBEEEA;
   --blush-2:#F4D9D2;
   --font:var(--font-geist), "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --mono:var(--font-geist-mono), "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Was Geist Mono. Small text uses the label font (Google Sans, see globals.css) so nothing reads as typewriter. */
+  --mono:var(--font-label);
   --ease:cubic-bezier(.2,.8,.2,1);
   --nav-h:64px;
   --maxw:1180px;
@@ -37,6 +38,7 @@
 @media (prefers-color-scheme: dark){
 .ifx:not([data-theme="light"]){
     --bg:#08090D; --surface:#12151B; --surface-2:#1A1E26; --ink:#F2F4F8; --ink-2:#A3ADBD; --ink-3:#6C7688;
+    --lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;
     --line:rgba(255,255,255,.09); --blue:#4C8DFF; --blue-deep:#7AA9FF; --blue-soft:rgba(76,141,255,.14);
     --warm:#FF9150; --warm-soft:rgba(255,145,80,.2); --spider:#F07196; --varicose:#7C8CFF;
     --leg-a:#2A303B; --leg-b:#1F242D; --leg-line:#3A4252; --frame:#2A2F3A; --screen:#0F1218;
@@ -46,6 +48,7 @@
 }
 .ifx[data-theme="dark"]{
   --bg:#08090D; --surface:#12151B; --surface-2:#1A1E26; --ink:#F2F4F8; --ink-2:#A3ADBD; --ink-3:#6C7688;
+  --lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;
   --line:rgba(255,255,255,.09); --blue:#4C8DFF; --blue-deep:#7AA9FF; --blue-soft:rgba(76,141,255,.14);
   --warm:#FF9150; --warm-soft:rgba(255,145,80,.2); --spider:#F07196; --varicose:#7C8CFF;
   --leg-a:#2A303B; --leg-b:#1F242D; --leg-line:#3A4252; --frame:#2A2F3A; --screen:#0F1218;
@@ -60,7 +63,7 @@
 .ifx h1,.ifx h2,.ifx h3{margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance;line-height:1.05}
 .ifx p{margin:0}
 .ifx .wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.ifx .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:500}
+/* .eyebrow, .spec-k, .sb-k and .sx-k take the shared label style in globals.css; sections set --lbl-bg/--lbl-ink. */
 .ifx .lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);line-height:1.5;max-width:40ch;text-wrap:pretty}
 .ifx .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:500 16px/1 var(--font);
   text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
@@ -173,8 +176,6 @@
   background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;
   -webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
 .ifx .show-copy{opacity:calc(var(--p) * 6 - .2);transform:translateY(calc((1 - min(1, var(--p) * 5)) * 30px))}
-.ifx .show-copy .spec-k{font:500 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#9DC1FF}
-.ifx .show-aes .show-copy .spec-k{color:#F2C3AF}
 .ifx .show-copy h3{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.04em;margin-top:16px;color:#fff}
 .ifx .show-copy h3 em{font-family:var(--font-instrument), "Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 .ifx .show-copy p{color:rgba(255,255,255,.72);margin-top:16px;max-width:36ch;font-size:17px;line-height:1.55}
@@ -430,8 +431,8 @@
 .ifx .sb{position:relative;margin:clamp(24px,3vw,40px) 10px 0;border-radius:36px;overflow:hidden;isolation:isolate;color:#fff;padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,72px);
   background:radial-gradient(60% 80% at 10% 0%,rgba(132,184,59,.35),transparent 60%),radial-gradient(60% 80% at 100% 100%,rgba(45,108,223,.45),transparent 60%),#06080F}
 .ifx .sb-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-.ifx .sb-k{display:inline-flex;align-items:center;gap:10px;font:500 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#C9F08F}
-.ifx .sb-k span{width:22px;height:2px;background:#84B83B;display:block}
+.ifx .sb-k{--lbl-bg:rgba(201,240,143,.14);--lbl-ink:#C9F08F}
+.ifx .sb-k span{display:none}
 .ifx .sb h3{margin-top:18px;font-size:clamp(40px,6.2vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:650}
 .ifx .sb h3 em{font-family:var(--font-instrument), "Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:#C9F08F}
 .ifx .sb-head p{font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:rgba(255,255,255,.68);max-width:40ch;padding-bottom:10px}
@@ -680,7 +681,6 @@
 .ifx .captions{position:relative;display:grid;min-width:0}
 .ifx .cap{grid-area:1/1;display:grid;gap:14px;align-content:center;transition:opacity .45s var(--ease),transform .55s var(--ease);opacity:0;transform:translateY(14px);pointer-events:none}
 .ifx .cap.on{opacity:1;transform:none;pointer-events:auto}
-.ifx .cap .eyebrow{color:var(--ink-3)}
 .ifx .cap .eyebrow b{color:var(--blue);font-weight:500}
 .ifx .cap h3{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em}
 .ifx .cap p{color:var(--ink-2);font-size:18px;max-width:34ch}
@@ -865,9 +865,8 @@
 .ifx .logo img{height:24px}
 }
 .ifx .show-copy h3 em,.ifx .sb h3 em,.ifx .hc-hero h5 em,.ifx .hv-h em,.ifx .hv-check h5 em,.ifx .hvm-check h5 em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;font-size:inherit}
-.ifx .show-box{--sx-ink:#fff;--sx-ink2:rgba(255,255,255,.72);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.22);--sx-soft:rgba(255,255,255,.08);--sx-btn:#fff;--sx-btn-ink:#0B1B34;--sx-bar:#5B9BFF;--sx-k:#9DC1FF}
-.ifx .show-aes .show-box{--sx-k:#F2C3AF;--sx-btn-ink:#2A1A14}
-.ifx .show-copy .spec-k,.ifx .show-aes .show-copy .spec-k{color:var(--sx-k)}
+.ifx .show-box{--lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;--sx-ink:#fff;--sx-ink2:rgba(255,255,255,.72);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.22);--sx-soft:rgba(255,255,255,.08);--sx-btn:#fff;--sx-btn-ink:#0B1B34;--sx-bar:#5B9BFF;--sx-k:#9DC1FF}
+.ifx .show-aes .show-box{--lbl-bg:rgba(242,195,175,.16);--lbl-ink:#F2C3AF;--sx-k:#F2C3AF;--sx-btn-ink:#2A1A14}
 .ifx .show-copy h3{color:var(--sx-ink)}
 .ifx .show-copy p{color:var(--sx-ink2)}
 .ifx .show-copy .spec-link,.ifx .show-aes .show-copy .spec-link{background:var(--sx-btn);color:var(--sx-btn-ink)}
@@ -930,11 +929,11 @@
 }
 .ifx .show-vein .show-pin{padding:0}
 .ifx .show-vein .show-box{background:transparent;border-radius:0;overflow:visible;
-  --sx-ink:#0B1220;--sx-ink2:#4A5466;--sx-ink3:rgba(11,18,32,.42);--sx-line:rgba(11,18,32,.14);--sx-soft:rgba(11,18,32,.05);--sx-btn:#0B1220;--sx-btn-ink:#fff;--sx-bar:#2D6CDF;--sx-k:#2D6CDF}
+  --sx-ink:#0B1220;--sx-ink2:#4A5466;--sx-ink3:rgba(11,18,32,.42);--sx-line:rgba(11,18,32,.14);--sx-soft:rgba(11,18,32,.05);--sx-btn:#0B1220;--sx-btn-ink:#fff;--sx-bar:#2D6CDF;--sx-k:#2D6CDF;--lbl-bg:#E8F0FE;--lbl-ink:#0B2A6B}
 @media (prefers-color-scheme:dark){
-.ifx:not([data-theme="light"]) .show-vein .show-box{--sx-ink:#F2F4F8;--sx-ink2:rgba(255,255,255,.7);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.18);--sx-soft:rgba(255,255,255,.06);--sx-btn:#fff;--sx-btn-ink:#0B1220;--sx-bar:#5B9BFF;--sx-k:#8FB4FF}
+.ifx:not([data-theme="light"]) .show-vein .show-box{--lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;--sx-ink:#F2F4F8;--sx-ink2:rgba(255,255,255,.7);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.18);--sx-soft:rgba(255,255,255,.06);--sx-btn:#fff;--sx-btn-ink:#0B1220;--sx-bar:#5B9BFF;--sx-k:#8FB4FF}
 }
-.ifx[data-theme="dark"] .show-vein .show-box{--sx-ink:#F2F4F8;--sx-ink2:rgba(255,255,255,.7);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.18);--sx-soft:rgba(255,255,255,.06);--sx-btn:#fff;--sx-btn-ink:#0B1220;--sx-bar:#5B9BFF;--sx-k:#8FB4FF}
+.ifx[data-theme="dark"] .show-vein .show-box{--lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;--sx-ink:#F2F4F8;--sx-ink2:rgba(255,255,255,.7);--sx-ink3:rgba(255,255,255,.42);--sx-line:rgba(255,255,255,.18);--sx-soft:rgba(255,255,255,.06);--sx-btn:#fff;--sx-btn-ink:#0B1220;--sx-bar:#5B9BFF;--sx-k:#8FB4FF}
 .ifx .show-vein .show-box::after{display:none}
 .ifx .show-vein .hc-glow{background:radial-gradient(50% 45% at 50% 50%,rgba(45,108,223,.2),transparent 70%)}
 .ifx .show-vein .hc-steps li.done i{background:rgba(45,108,223,.14)}
@@ -967,10 +966,9 @@
 .ifx .ix-grad{animation:ifx-ahShine 6s linear infinite,ifx-ixGlow 3.6s ease-in-out infinite alternate}
 @keyframes ifx-ixGlow{from{filter:drop-shadow(0 0 0 rgba(91,155,255,0))}to{filter:drop-shadow(0 4px 16px rgba(91,155,255,.38))}}
 @media (prefers-reduced-motion:reduce){.ifx .ng-grad,.ifx .ix-grad{animation:none}}
-.ifx .pk{position:relative;color:#fff;padding:clamp(56px,7vw,110px) 0 clamp(64px,8vw,120px);
+.ifx .pk{--lbl-bg:rgba(242,195,175,.16);--lbl-ink:#F2C3AF;position:relative;color:#fff;padding:clamp(56px,7vw,110px) 0 clamp(64px,8vw,120px);
   background:radial-gradient(55% 60% at 85% 0%,rgba(110,58,43,.85),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(184,110,85,.4),transparent 70%),#1E110D}
 .ifx .pk-in{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,88px);display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.ifx .pk-copy .spec-k{font:500 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#F2C3AF}
 .ifx .pk-copy h3{font-size:clamp(32px,3.6vw,52px);line-height:1.04;letter-spacing:-.04em;margin-top:16px;color:#fff}
 .ifx .pk-copy p{color:rgba(255,255,255,.72);margin-top:16px;max-width:36ch;font-size:17px;line-height:1.55}
 .ifx .pk-copy .pk-note{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:18px}
@@ -1111,9 +1109,8 @@
   background:var(--surface);color:var(--ink)}
 .ifx .sx-card.dark{background:#0C1424;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .ifx .sx-card.blue{color:#fff;background:radial-gradient(70% 90% at 92% 8%,#5A97FF 0%,rgba(90,151,255,0) 60%),linear-gradient(155deg,#1D5FD6 0%,#0A2A6E 100%)}
-.ifx .sx-k{font:500 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.ifx .sx-card.dark .sx-k{color:#7AB0FF}
-.ifx .sx-card.blue .sx-k{color:#BFD6FF}
+.ifx .sx-card.dark .sx-k{--lbl-bg:rgba(76,141,255,.16);--lbl-ink:#D3E3FD;}
+.ifx .sx-card.blue .sx-k{--lbl-bg:rgba(255,255,255,.16);--lbl-ink:#fff}
 .ifx .sx-card h3{font-size:clamp(28px,2.5vw,36px);letter-spacing:-.035em;line-height:1.05;margin-top:14px}
 .ifx .sx-card p{font-size:17px;line-height:1.5;margin-top:14px;color:var(--ink-2);max-width:36ch;text-wrap:pretty}
 .ifx .sx-card.dark p,.ifx .sx-card.blue p{color:rgba(255,255,255,.78)}

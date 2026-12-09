@@ -57,7 +57,7 @@ export default function GetStartedClient() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(45,108,223,0.12)_0%,_transparent_60%)]" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <FadeIn>
-            <p className="text-accent font-semibold text-sm tracking-[0.15em] uppercase mb-4">
+            <p className="im-label im-label-dark mb-4">
               Get Started
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">

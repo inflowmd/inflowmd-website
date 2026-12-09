@@ -135,7 +135,7 @@ export default function PricingClient() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(45,108,223,0.12)_0%,_transparent_60%)]" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <FadeIn>
-            <p className="text-accent font-semibold text-sm tracking-[0.15em] uppercase mb-4">
+            <p className="im-label im-label-dark mb-4">
               Pricing
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">
@@ -200,7 +200,7 @@ export default function PricingClient() {
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
             <div className="text-center mb-12">
-              <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-2">
+              <p className="im-label mb-2">
                 FAQ
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
@@ -223,7 +223,7 @@ export default function PricingClient() {
         <div className="max-w-6xl mx-auto px-6">
           <FadeIn>
             <div className="text-center mb-12">
-              <p className="text-accent font-semibold text-sm tracking-wide uppercase mb-2">
+              <p className="im-label mb-2">
                 ROI Calculator
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">

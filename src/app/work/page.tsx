@@ -13,12 +13,6 @@ const geist = localFont({
   variable: "--font-geist",
   display: "swap",
 });
-const geistMono = localFont({
-  src: "../_home/fonts/GeistMono-latin.woff2",
-  weight: "400 500",
-  variable: "--font-geist-mono",
-  display: "swap",
-});
 const instrument = localFont({
   src: [
     { path: "../_home/fonts/InstrumentSerif-latin.woff2", style: "normal", weight: "400" },
@@ -46,7 +40,7 @@ export default function WorkPage() {
     <>
       <Navbar />
       <div
-        className={`iwork ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+        className={`iwork ${geist.variable} ${instrument.variable}`}
         dangerouslySetInnerHTML={{ __html: MARKUP }}
       />
       <WorkEngine />

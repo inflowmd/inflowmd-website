@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Outfit, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -21,6 +22,17 @@ const sourceSerif = Source_Serif_4({
    * ~83KB was competing with the LCP-critical sans font on throttled mobile.
    * It lazy-loads when the CSS first demands it — invisible below the fold.
    */
+  preload: false,
+});
+
+// Google Sans Flex (SIL OFL, see ./fonts/GoogleSansFlex-OFL.txt), self-hosted.
+// Used only by the small uppercase labels (the .im-label style in globals.css),
+// so it is not preloaded and never competes with the page's main font.
+const googleSans = localFont({
+  src: "./fonts/GoogleSansFlex-latin-opsz.woff2",
+  weight: "100 1000",
+  variable: "--font-gsans",
+  display: "swap",
   preload: false,
 });
 
@@ -90,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${outfit.variable} ${sourceSerif.variable}`}
+      className={`h-full antialiased ${outfit.variable} ${sourceSerif.variable} ${googleSans.variable}`}
     >
       <body className="min-h-full flex flex-col font-sans">
         {children}
