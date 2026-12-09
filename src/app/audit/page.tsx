@@ -5,17 +5,12 @@ import Footer from "@/components/Footer";
 import BoothClient from "./BoothClient";
 import "./audit-light.css";
 
-// Same self-hosted faces as the homepage, so the page reads as part of it.
-const geist = localFont({
-  src: "../_home/fonts/Geist-latin.woff2",
-  weight: "400 700",
-  variable: "--font-geist",
-  display: "swap",
-});
-const geistMono = localFont({
-  src: "../_home/fonts/GeistMono-latin.woff2",
-  weight: "400 500",
-  variable: "--font-geist-mono",
+// Google Sans Flex (SIL OFL, see ./fonts/GoogleSansFlex-OFL.txt), self-hosted
+// so the build never depends on a font CDN. Variable weight and optical size.
+const googleSans = localFont({
+  src: "./fonts/GoogleSansFlex-latin-opsz.woff2",
+  weight: "100 1000",
+  variable: "--font-gsans",
   display: "swap",
 });
 
@@ -43,7 +38,7 @@ export default function AuditPage() {
   return (
     <>
       <Navbar />
-      <div className={`audit-light ${geist.variable} ${geistMono.variable}`}>
+      <div className={`audit-light ${googleSans.variable}`}>
         <BoothClient variant="open" practices={[]} attendees={[]} />
       </div>
       {/* Printing the report should give the report, not the site chrome. */}

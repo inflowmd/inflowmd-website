@@ -1,4 +1,6 @@
-/* Open /audit page in the homepage's design language (src/app/_home/home.css).
+/* Open /audit page in the homepage's palette with Google's type and card style
+   (Google Sans Flex, OFL, self-hosted in ./fonts; cards after Google Ads'
+   sign-up offer cards, which Clayton picked as the reference on Dec 9).
    Everything is scoped under .audit-light, which only src/app/audit/page.tsx
    renders, so the conference build at /audit/conference keeps its dark booth
    look. BoothClient reads its colors from the --a-* and --g-* variables set
@@ -9,22 +11,23 @@
   --bg: #ffffff;
   --surface: #f3f5f9;
   --surface-2: #e8ecf3;
-  --ink: #0c1424;
-  --ink-2: #536072;
-  --ink-3: #8b95a7;
-  --line: rgba(12, 20, 36, 0.09);
-  --line-2: rgba(12, 20, 36, 0.18);
+  --ink: #1f1f1f;
+  --ink-2: #444746;
+  --ink-3: #747775;
+  --line: rgba(31, 31, 31, 0.13);
+  --line-2: rgba(31, 31, 31, 0.22);
+  --navy: #0b2a6b;
   --blue: #2d6cdf;
   --blue-deep: #245dcc;
-  --blue-soft: #e7f0fe;
+  --blue-soft: #e8f0fe;
   --ok: #84b83b;
   --green-ink: #4d7c0f;
   --warn-ink: #b45309;
   --bad-ink: #c7343a;
   --shadow: 0 1px 2px rgba(12, 20, 36, 0.05), 0 12px 40px -12px rgba(12, 20, 36, 0.18);
   --shadow-lg: 0 2px 4px rgba(12, 20, 36, 0.04), 0 40px 80px -30px rgba(12, 30, 70, 0.35);
-  --font: var(--font-geist), "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: var(--font-gsans), "Google Sans Flex", "Google Sans", Roboto, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font);
 
   /* BoothClient hooks */
   --a-bg: var(--bg);
@@ -43,6 +46,7 @@
   color: var(--ink);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   padding-top: 64px; /* the fixed site navbar */
 }
@@ -52,14 +56,15 @@
     --bg: #08090d;
     --surface: #12151b;
     --surface-2: #1a1e26;
-    --ink: #f2f4f8;
-    --ink-2: #a3adbd;
-    --ink-3: #6c7688;
-    --line: rgba(255, 255, 255, 0.09);
+    --ink: #e3e3e3;
+    --ink-2: #c4c7c5;
+    --ink-3: #8e918f;
+    --line: rgba(255, 255, 255, 0.14);
+    --navy: #d3e3fd;
     --line-2: rgba(255, 255, 255, 0.18);
     --blue: #4c8dff;
     --blue-deep: #7aa9ff;
-    --blue-soft: rgba(76, 141, 255, 0.14);
+    --blue-soft: rgba(76, 141, 255, 0.16);
     --ok: #8dc63f;
     --green-ink: #a9d86e;
     --warn-ink: #fcd34d;
@@ -80,23 +85,24 @@
 .audit-light h1,
 .audit-light h2,
 .audit-light h3 {
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .audit-light .font-extrabold,
 .audit-light .font-bold {
-  font-weight: 600;
+  font-weight: 500;
 }
 .audit-light .font-extrabold {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 /* Booth eyebrows -> homepage eyebrow (blue mono caps). Doubled class so it
    outranks the text-white/40 mapping below whatever order the CSS lands in. */
 .audit-light .tracking-\[0\.22em\].tracking-\[0\.22em\] {
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--blue);
 }
 
@@ -173,7 +179,9 @@
 
 .audit-light .bg-white\/\[0\.02\],
 .audit-light .bg-white\/\[0\.03\],
-.audit-light .bg-white\/\[0\.04\],
+.audit-light .bg-white\/\[0\.04\] {
+  background-color: var(--bg);
+}
 .audit-light .bg-black\/25 {
   background-color: var(--surface);
 }
@@ -195,13 +203,24 @@
 /* ---------- shapes: homepage cards and pill buttons ---------- */
 
 .audit-light .rounded-2xl {
-  border-radius: 24px;
+  border-radius: 28px;
 }
 .audit-light .rounded-2xl.border-2 {
   box-shadow: var(--shadow);
 }
+/* Gauge cards = Google's offer cards: white with a hairline, and the
+   "selected" look (soft blue fill, blue ring) on hover and keyboard focus. */
 .audit-light .booth-gauge-card {
-  border-radius: 22px;
+  border-radius: 28px;
+  background-color: var(--bg);
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.audit-light .booth-gauge-card:hover,
+.audit-light .booth-gauge-card:focus-visible {
+  background-color: var(--blue-soft);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue), var(--shadow);
+  outline: none;
 }
 .audit-light button.rounded-lg,
 .audit-light button.rounded-xl:not(.booth-gauge-card),
@@ -246,18 +265,24 @@
   background: radial-gradient(50% 60% at 50% 30%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
 }
 .audit-light .al-eyebrow {
-  font: 500 12.5px/1 var(--mono);
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--navy);
+  font: 500 14px/1 var(--font);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--blue);
 }
 .audit-light .al-h1 {
   margin: 18px 0 0;
-  font-size: clamp(40px, 6vw, 72px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  max-width: 14ch;
+  font-size: clamp(40px, 5.6vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  max-width: 15ch;
 }
 .audit-light .al-lead {
   margin: 20px 0 0;
@@ -334,35 +359,48 @@
   list-style: none;
   margin: clamp(40px, 6vw, 72px) 0 0;
   padding: 0;
-  width: 100%;
+  /* Wider than the text column above, like Google's offer row. */
+  --al-row: min(1120px, 100vw - 40px);
+  width: var(--al-row);
+  margin-inline: calc((100% - var(--al-row)) / 2);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  text-align: left;
+  gap: clamp(14px, 2.4vw, 28px);
 }
 .audit-light .al-check {
   display: grid;
   align-content: start;
-  gap: 8px;
-  padding: 22px;
-  border-radius: 22px;
-  background: var(--surface);
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(26px, 3vw, 36px) clamp(20px, 2.4vw, 30px);
+  border-radius: 32px;
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
 .audit-light .al-check-k {
-  font: 500 11.5px/1 var(--mono);
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--navy);
+  font: 500 14px/1 var(--font);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--blue);
 }
 .audit-light .al-check strong {
-  font-size: 17px;
-  font-weight: 600;
+  margin-top: 6px;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .audit-light .al-check > span:last-child {
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
