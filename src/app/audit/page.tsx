@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import type { AuditResult } from "@/types/audit";
-import type { Attendee } from "@/lib/attendees";
-import prewarmed from "../../../data/prewarmed-audits.json";
-import hpsPractices from "../../../data/hps-practices.json";
 import BoothClient from "./BoothClient";
+
+/*
+  The everyday audit page every "free audit" link on the site points to: one
+  field where a visitor enters their own website. The conference build with
+  the pre-filled attendee practices lives at /audit/conference.
+*/
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.inflowmd.com"),
-  title: "Site Audit — InflowMD",
-  description: "Live website audit.",
+  title: "Free Website Audit — InflowMD",
+  description:
+    "Enter your practice's website for a free audit of speed, search visibility and AI readiness.",
   alternates: { canonical: "https://www.inflowmd.com/audit" },
   robots: {
     index: false,
@@ -18,16 +21,6 @@ export const metadata: Metadata = {
   },
 };
 
-interface PrewarmedFile {
-  generatedAt: string | null;
-  count: number;
-  results: AuditResult[];
-}
-
-export default function BoothPage() {
-  const file = prewarmed as unknown as PrewarmedFile;
-  const attendees = hpsPractices as unknown as Attendee[];
-  // The full cached results are embedded so a picker selection renders with
-  // no network round trip — conference wifi is exactly what we cannot rely on.
-  return <BoothClient practices={file.results ?? []} attendees={attendees} />;
+export default function AuditPage() {
+  return <BoothClient variant="open" practices={[]} attendees={[]} />;
 }

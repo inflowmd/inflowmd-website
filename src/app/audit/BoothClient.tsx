@@ -1096,10 +1096,16 @@ function MeshBg() {
 export default function BoothClient({
   practices,
   attendees,
+  variant = "booth",
 }: {
   practices: AuditResult[];
   attendees: Attendee[];
+  /** "booth" = conference build (practice picker + browse grid + pre-warmed
+   *  cache). "open" = the everyday /audit page: one field, any URL, no
+   *  attendee list. Same engine, scoring, report, lead form and booking. */
+  variant?: "booth" | "open";
 }) {
+  const isOpen = variant === "open";
   const [phase, setPhase] = useState<Phase>("input");
   const [result, setResult] = useState<AuditResult | null>(null);
   const [query, setQuery] = useState("");
@@ -1142,6 +1148,7 @@ export default function BoothClient({
   const avgPatientValue = MODEL_DEFAULTS.avgPatientValue;
 
   const searchRef = useRef<HTMLInputElement>(null);
+  const urlRef = useRef<HTMLInputElement>(null);
   const scanTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const resolveTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1532,8 +1539,15 @@ export default function BoothClient({
   }, [reset, runLive, result, phase, forceLoadCache]);
 
   useEffect(() => {
-    if (phase === "input") searchRef.current?.focus();
-  }, [phase]);
+    if (phase !== "input") return;
+    if (isOpen) {
+      // Desktop only — on a phone, focusing on load throws the keyboard over
+      // the headline before the visitor has read what the page does.
+      if (window.matchMedia("(pointer: fine)").matches) urlRef.current?.focus();
+    } else {
+      searchRef.current?.focus();
+    }
+  }, [phase, isOpen]);
 
   /**
    * Booth-mode network safety. navigator.onLine catches the obvious case
@@ -1807,6 +1821,56 @@ export default function BoothClient({
                   </div>
                 </div>
               )}
+            </div>
+          ) : isOpen ? (
+            <div className="py-4 sm:py-10">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl">
+                See how your website really performs
+              </h1>
+              <p className="text-white/60 text-base sm:text-xl mt-4 mb-8 max-w-2xl leading-snug">
+                Enter your practice&rsquo;s website for a free audit of speed, search
+                visibility and AI readiness. Speed is measured by Google PageSpeed
+                Insights &mdash; the same test Google runs on every site.
+              </p>
+              <form
+                className="flex flex-col sm:flex-row gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void runLive(urlInput);
+                }}
+              >
+                <label htmlFor="audit-url" className="sr-only">
+                  Your website address
+                </label>
+                <input
+                  ref={urlRef}
+                  id="audit-url"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={urlInput}
+                  onChange={(e) => setUrlInput(e.target.value)}
+                  placeholder="yourpractice.com"
+                  className="flex-1 min-w-0 rounded-xl bg-white/[0.06] border border-white/15 px-5 py-5 text-xl sm:text-2xl text-white placeholder:text-white/30 outline-none focus:border-[#84B83B]/70"
+                />
+                <button
+                  type="submit"
+                  className="rounded-xl px-8 py-5 font-extrabold text-lg sm:text-xl text-[#081C34] transition-opacity hover:opacity-90"
+                  style={{ background: ACCENT, minHeight: 56 }}
+                >
+                  Run free audit
+                </button>
+              </form>
+              {/* Fixed-height slot so a validation message never shifts the page. */}
+              <p className="mt-3 min-h-[1.5rem] text-amber-300 text-sm" role="alert">
+                {error ?? ""}
+              </p>
+              <p className="mt-6 text-white/40 text-sm">
+                Takes about a minute. No sign-up needed to see your results.
+              </p>
             </div>
           ) : (
             <>
