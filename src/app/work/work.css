@@ -58,7 +58,7 @@
 .iwork .spot .k{font-size:13.5px;color:#D4AF6A;font-weight:500}
 .iwork .spot h3{margin:10px 0 0;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;line-height:1.08;font-weight:600}
 .iwork .spot .meta{margin-top:8px;color:rgba(244,239,230,.62);font-size:15px}
-.iwork .big{margin:26px 0 0;font:400 clamp(21px,2.1vw,28px)/1.32 var(--serif);letter-spacing:-.005em}
+.iwork .big{margin:26px 0 0;font:450 clamp(19px,1.7vw,23px)/1.5 var(--sans);letter-spacing:-.01em}
 .iwork .big mark{background:linear-gradient(transparent 62%,rgba(212,175,106,.45) 62%);color:inherit;padding:0 2px}
 .iwork .who{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:rgba(244,239,230,.7)}
 .iwork .stars{color:#F2B33D;letter-spacing:1px;font-size:14px}
@@ -79,7 +79,7 @@
 .iwork .card .fr{pointer-events:none}
 .iwork .card .ct{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.15;font-weight:600}
 .iwork .card .meta{display:block;margin-top:4px;font-size:14.5px;opacity:.72}
-.iwork .card .q{display:block;margin:14px 0 0;font:400 19px/1.35 var(--serif);opacity:.92}
+.iwork .card .q{display:block;margin:14px 0 0;font:450 16.5px/1.5 var(--sans);letter-spacing:-.005em;opacity:.92}
 .iwork .card .foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
 .iwork .rate{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .iwork .rate strong{font-size:15px}
@@ -112,7 +112,7 @@
 .iwork .built li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16.5px}
 .iwork .built svg{flex:none;margin-top:4px}
 .iwork .rev{margin:0 0 28px;padding:0}
-.iwork .rev p{margin:0;font:400 clamp(21px,2vw,26px)/1.34 var(--serif)}
+.iwork .rev p{margin:0;font:450 clamp(18px,1.6vw,21px)/1.5 var(--sans);letter-spacing:-.01em}
 .iwork .rev footer{padding:10px 0 0;font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .iwork .next{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-bottom:48px;padding:24px 28px;border-radius:24px;border:0;background:var(--surface);cursor:pointer;text-align:left}
 .iwork .next small{display:block;color:var(--ink-3);font-size:13px}
@@ -131,8 +131,8 @@
 .iwork .sc .ini{display:grid;place-items:center;background:#2D6CDF;color:#fff;font-weight:600;font-size:18px;letter-spacing:.02em}
 .iwork .sc .nm{font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.2}
 .iwork .sc .pr{margin-top:3px;color:var(--ink-2);font-size:14px;line-height:1.35}
-.iwork .sc blockquote{flex:1;margin:18px 12px 0;font:400 clamp(22px,1.9vw,26px)/1.25 var(--serif);letter-spacing:-.005em;text-wrap:pretty}
-.iwork .sc blockquote.long{font-size:clamp(18px,1.4vw,20px);line-height:1.35}
+.iwork .sc blockquote{flex:1;margin:18px 12px 0;font:450 clamp(18px,1.45vw,20px)/1.5 var(--sans);letter-spacing:-.01em;text-wrap:pretty}
+.iwork .sc blockquote.long{font-size:clamp(16px,1.15vw,17px);line-height:1.55}
 .iwork .sc .visit{align-self:flex-start;margin:20px 12px 0;display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue);font-weight:500;font-size:15px;text-decoration:none;transition:border-color .2s var(--ease)}
 .iwork .sc .visit:hover{border-color:var(--blue)}
 .iwork .sc .visit:focus-visible{outline:2px solid var(--blue);outline-offset:3px}

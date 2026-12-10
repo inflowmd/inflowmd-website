@@ -1302,7 +1302,7 @@
 .ifx .cs-card::before{content:"";position:absolute;inset:auto -30% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--blue-soft),transparent);pointer-events:none}
 .ifx .cs-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 .ifx .cs-mark{font:400 96px/.6 var(--font-instrument),"Instrument Serif",Georgia,serif;color:var(--blue);height:40px}
-.ifx .cs-card blockquote{flex:1;margin:0;font:400 clamp(26px,2.3vw,32px)/1.18 var(--font-instrument),"Instrument Serif",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.ifx .cs-card blockquote{flex:1;margin:0;font:450 clamp(20px,1.6vw,23px)/1.45 var(--font);letter-spacing:-.012em;text-wrap:pretty}
 .ifx .cs-who{display:flex;align-items:center;gap:14px}
 .ifx .cs-av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
 .ifx .cs-ini{display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:600;font-size:19px}
