@@ -1315,4 +1315,5 @@
 .ifx .cs-go svg{transition:transform .3s}
 .ifx .cs-all{margin-top:28px}
 .ifx .cs-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:980px){.ifx .cs-grid,.ifx .cs-grid.two{grid-template-columns:minmax(0,1fr);max-width:620px}}
+.ifx .cs-grid.five{grid-template-columns:repeat(6,minmax(0,1fr))}.ifx .cs-grid.five>*{grid-column:span 2}.ifx .cs-grid.five>:nth-last-child(-n+2){grid-column:span 3}
+@media (max-width:980px){.ifx .cs-grid,.ifx .cs-grid.two,.ifx .cs-grid.five{grid-template-columns:minmax(0,1fr);max-width:620px}.ifx .cs-grid.five>*,.ifx .cs-grid.five>:nth-last-child(-n+2){grid-column:auto}}
