@@ -308,35 +308,42 @@ export function startHome() {
     if ('ResizeObserver' in window) new ResizeObserver(() => place(true)).observe(stage);
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? startAuto() : pauseAuto()), {threshold: .4}).observe(app);
   })();
-  /* hero: one question types once, then the headline comes into focus. A tap asks another; nothing changes on its own. */
+  /* hero: only the chat bar shows at first. The question types, the send button visibly presses,
+     then the blue glow, the headline and wording, and the buttons fade in, once. A tap asks another. */
   (function(){
     const box = $('#aqBox'), ask = $('#aqAsk'), qEl = $('#aqQ'), h = $('#aqH');
     if (!box || !ask || !qEl || !h) return;
     const qs = ['Who’s the best vein specialist near me?', 'Where should I get Botox near me?', 'Which dermatologist near me takes my insurance?', 'Is there a cardiologist near me with openings this week?'];
-    let n = 0, tm = 0;
+    let n = 0, tm = 0, owned = false;
+    const reveal = () => box.classList.add('aq-rev');
+    function send(done){
+      box.classList.remove('aq-sent'); void box.offsetWidth; box.classList.add('aq-sent');
+      tm = setTimeout(done, 420);
+    }
     function type(q, done){
-      clearTimeout(tm); box.classList.remove('aq-done'); qEl.textContent = '';
+      clearTimeout(tm); box.classList.remove('aq-done', 'aq-sent'); qEl.textContent = '';
       let k = 0;
       const step = () => {
         qEl.textContent = q.slice(0, ++k);
-        if (k < q.length) tm = setTimeout(step, 34 + Math.random() * 46);
-        else tm = setTimeout(() => { box.classList.add('aq-done'); if (done) done(); }, 420);
+        if (k < q.length) tm = setTimeout(step, 30 + Math.random() * 38);
+        else tm = setTimeout(() => { box.classList.add('aq-done'); tm = setTimeout(() => send(done), 300); }, 380);
       };
       tm = setTimeout(step, 450);
     }
     ask.addEventListener('click', () => {
       n = (n + 1) % qs.length;
-      h.classList.add('aq-focus');
       if (reduce) { qEl.textContent = qs[n]; return; }
+      if (!owned) { box.classList.add('aq-rev'); owned = true; } /* the CSS fallback already showed it all */
       box.classList.add('aq-js');
-      type(qs[n]);
+      type(qs[n], reveal);
     });
     /* Take over from the CSS fallback only if it hasn't shown the question yet. */
     const anim = h.getAnimations ? h.getAnimations()[0] : null;
     if (reduce || !anim || anim.currentTime == null || anim.currentTime > 900) return;
+    owned = true;
     qEl.textContent = '';
     box.classList.add('aq-js');
-    type(qs[0], () => h.classList.add('aq-focus'));
+    type(qs[0], reveal);
   })();
   /* v10 vein showcase: the app plays on its own; steps are tappable */
   (function(){

@@ -346,11 +346,8 @@
 .ifx .ah-box{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;color:#fff;background:#04060C;min-height:min(calc(84svh - var(--nav-h)),700px);display:grid;place-items:center}
 .ifx .ah-box::after{content:"";position:absolute;left:50%;bottom:0;width:46%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(132,184,59,.8),transparent)}
 .ifx .aq-glow{position:absolute;left:-20%;right:-20%;bottom:-42%;height:85%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(45,108,223,.55),rgba(45,108,223,.12) 60%,transparent)}
-/* the light blue rises in slowly once on load; the dark base shows at once */
-.ifx .aq-glow{opacity:0;animation:ifx-glowIn 2.6s cubic-bezier(.22,.61,.36,1) .35s forwards;will-change:opacity}
-@keyframes ifx-glowIn{to{opacity:1}}
 .ifx .aq-in{width:100%;max-width:1120px;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);display:grid;justify-items:center;text-align:center}
-.ifx .aq-ask{width:100%;max-width:700px;min-height:70px;display:flex;align-items:center;gap:14px;padding:10px 11px 10px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#EEF2F9;font:inherit;font-size:clamp(17px,1.5vw,20px);line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 20px 60px -20px rgba(45,108,223,.5);transition:border-color .3s}
+.ifx .aq-ask{width:100%;max-width:700px;min-height:70px;display:flex;align-items:center;gap:14px;padding:10px 11px 10px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#EEF2F9;font:inherit;font-size:clamp(17px,1.5vw,20px);line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 20px 60px -20px rgba(45,108,223,.5);transition:border-color .3s,box-shadow .5s}
 .ifx .aq-ask:hover{border-color:rgba(255,255,255,.32)}
 .ifx .aq-ask:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ifx .aq-spark{flex:none;width:22px;height:22px;color:#8FB4FF}
@@ -361,6 +358,10 @@
 .ifx .aq-js:not(.aq-done) .aq-car{display:inline-block}
 @keyframes ifx-aqBlink{50%{opacity:0}}
 .ifx .aq-send{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#04060C;transition:background .35s,color .35s}
+/* the send button visibly presses before the answer comes in */
+.ifx .aq-sent .aq-ask{border-color:rgba(143,180,255,.6);box-shadow:0 20px 70px -18px rgba(45,108,223,.75)}
+.ifx .aq-sent .aq-send{animation:ifx-aqPress .55s cubic-bezier(.3,.7,.4,1)}
+@keyframes ifx-aqPress{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(143,180,255,.75)}28%{transform:scale(.82)}100%{transform:scale(1);box-shadow:0 0 0 16px rgba(143,180,255,0)}}
 .ifx .aq-send svg{width:20px;height:20px}
 .ifx .aq-js:not(.aq-done) .aq-send{background:rgba(255,255,255,.14);color:rgba(255,255,255,.5)}
 .ifx .ai-hero .aq-h{margin:clamp(30px,4vw,46px) 0 16px;font-size:clamp(48px,7.6vw,104px);line-height:.95;letter-spacing:-.055em;font-weight:650;color:#fff}
@@ -375,14 +376,27 @@
 .ifx .ah-btn svg{width:14px;height:14px}
 .ifx .ah-ghost{color:rgba(255,255,255,.85);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
 .ifx .ah-ghost:hover{color:#fff;border-color:#fff}
-/* without the script the question and headline still arrive in this order */
+/* First only the chat bar shows. After the question is sent: the blue glow, then the headline and wording, then the buttons.
+   Opacity only, so the space is held and nothing moves. */
+/* without the script it still arrives in this order */
 .ifx .aq-t{opacity:0;animation:ifx-aqOn .01s 1.1s forwards}
-.ifx .ai-hero .aq-h{opacity:.12;filter:blur(6px);animation:ifx-aqFocus 1.1s ease 1.4s forwards}
+.ifx .ai-hero .aq-glow{opacity:0;animation:ifx-aqOn 2.2s cubic-bezier(.22,.61,.36,1) 1.8s forwards}
+.ifx .ai-hero .aq-h{opacity:0;filter:blur(6px);animation:ifx-aqFocus 1.2s ease 2.3s forwards}
+.ifx .ai-hero .aq-lead{opacity:0;animation:ifx-aqOn 1.1s ease 2.6s forwards}
+.ifx .ai-hero .aq-ctas{opacity:0;visibility:hidden;animation:ifx-aqCta .9s ease 3.4s forwards}
 @keyframes ifx-aqOn{to{opacity:1}}
 @keyframes ifx-aqFocus{to{opacity:1;filter:none}}
+@keyframes ifx-aqCta{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}
+/* with the script, the send drives it */
 .ifx .aq-js .aq-t{opacity:1;animation:none}
-.ifx .aq-js .aq-h{animation:none;transition:opacity 1.1s ease,filter 1.1s ease}
-.ifx .aq-js .aq-h.aq-focus{opacity:1;filter:none}
+.ifx .ai-hero .aq-js .aq-glow,.ifx .ai-hero .aq-js .aq-h,.ifx .ai-hero .aq-js .aq-lead,.ifx .ai-hero .aq-js .aq-ctas{animation:none}
+.ifx .ai-hero .aq-js .aq-glow{opacity:0;transition:opacity 2.2s cubic-bezier(.22,.61,.36,1)}
+.ifx .ai-hero .aq-js .aq-h{opacity:0;filter:blur(6px);transition:opacity 1.2s ease .5s,filter 1.2s ease .5s}
+.ifx .ai-hero .aq-js .aq-lead{opacity:0;transition:opacity 1.1s ease .85s}
+.ifx .ai-hero .aq-js .aq-ctas{opacity:0;visibility:hidden;transition:opacity .9s ease 1.6s,visibility 0s linear 1.6s}
+.ifx .ai-hero .aq-rev .aq-glow,.ifx .ai-hero .aq-rev .aq-lead{opacity:1}
+.ifx .ai-hero .aq-rev .aq-h{opacity:1;filter:none}
+.ifx .ai-hero .aq-rev .aq-ctas{opacity:1;visibility:visible}
 @media (max-width:560px){
 .ifx .ai-hero{padding:8px 8px 0}
 .ifx .ah-box{border-radius:28px}
@@ -394,9 +408,8 @@
 .ifx .aq-ctas .ah-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-.ifx .aq-t,.ifx .ai-hero .aq-h{animation:none;opacity:1;filter:none}
-.ifx .aq-car{animation:none}
-.ifx .aq-glow{animation:none;opacity:1}
+.ifx .aq-t,.ifx .ai-hero .aq-h,.ifx .ai-hero .aq-glow,.ifx .ai-hero .aq-lead,.ifx .ai-hero .aq-ctas{animation:none;transition:none;opacity:1;filter:none;visibility:visible}
+.ifx .aq-car,.ifx .aq-sent .aq-send{animation:none}
 }
 .ifx .show.show-vein{height:auto}
 .ifx .show-vein .show-pin{position:relative;top:auto;height:auto;min-height:min(880px,calc(100svh - var(--nav-h)))}
