@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +43,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center md:gap-5 lg:gap-8 whitespace-nowrap">
           <a
             href="/solutions"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
@@ -69,10 +70,16 @@ export default function Navbar() {
           </a>
           <a
             href="/get-started"
+            className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
+          >
+            Contact
+          </a>
+          <Link
+            href="/audit"
             className="px-5 py-2 bg-accent text-white text-sm font-semibold rounded-lg glow-blue-sm hover:bg-accent-light transition-colors"
           >
             Free Audit
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -138,10 +145,17 @@ export default function Navbar() {
               <a
                 href="/get-started"
                 onClick={() => setMobileOpen(false)}
+                className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
+              >
+                Contact
+              </a>
+              <Link
+                href="/audit"
+                onClick={() => setMobileOpen(false)}
                 className="px-5 py-2 bg-accent text-white text-sm font-semibold rounded-lg text-center glow-blue-sm"
               >
                 Free Audit
-              </a>
+              </Link>
             </div>
           </m.div>
         )}

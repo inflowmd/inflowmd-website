@@ -15,7 +15,8 @@ const companyLinks = [
   { label: "How It Works", href: "/#services" },
   { label: "Results", href: "/work" },
   { label: "Growth Plans", href: "/pricing" },
-  { label: "Free Audit", href: "/get-started" },
+  { label: "Free Audit", href: "/audit" },
+  { label: "Contact", href: "/get-started" },
 ];
 
 export default function Footer() {
