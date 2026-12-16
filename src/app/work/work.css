@@ -12,7 +12,10 @@
 .iwork *,.iwork *::before,.iwork *::after{box-sizing:border-box;min-width:0}
 .iwork a{color:inherit}
 .iwork button{font:inherit;color:inherit}
-.iwork .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* Same frame as the site's Navbar and Footer (max-w-7xl px-6): 1280px wide with
+   24px sides, so the page lines up with the logo and menu above it. The old
+   1240px + 4vw sides got narrower as screens got wider. Phones keep 16px. */
+.iwork .wrap{max-width:1280px;margin:0 auto;padding-left:clamp(16px,4vw,24px);padding-right:clamp(16px,4vw,24px)}
 .iwork .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:#2D6CDF;color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease)}
 .iwork .btn:hover{transform:translateY(-1px)}
 .iwork .btn.ghost{background:transparent;border:1px solid currentColor}
