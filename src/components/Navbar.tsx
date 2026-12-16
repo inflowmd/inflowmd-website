@@ -43,7 +43,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center md:gap-5 lg:gap-8 whitespace-nowrap">
+        <div className="hidden md:flex items-center md:gap-4 lg:gap-8 whitespace-nowrap">
           <a
             href="/solutions"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
