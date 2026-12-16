@@ -43,7 +43,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center md:gap-4 lg:gap-8 whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-8 whitespace-nowrap">
           <a
             href="/solutions"
             className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
@@ -84,7 +84,7 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white"
+          className="lg:hidden text-white"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -111,7 +111,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden bg-[#111128] border-t border-white/10 overflow-hidden"
+            className="lg:hidden bg-[#111128] border-t border-white/10 overflow-hidden"
           >
             <div className="px-6 py-4 flex flex-col gap-4">
               <a
