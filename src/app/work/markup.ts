@@ -24,7 +24,7 @@ const tile = (c: Client) => `<button type="button" class="card${c.wide ? " wide"
 </button>`;
 
 export const MARKUP = `<main class="wk">
-<section class="hero wrap">
+<section class="hero">
   <div class="box">
     <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div>
@@ -47,10 +47,12 @@ ${spots.length ? `<section class="sec wrap" id="client-spotlights">
   <div class="scs${spotGridClass(spots.length)}">${spots.map(spotCard).join("")}</div>
 </section>` : ""}
 
-<section class="sec wrap" id="spotlight">
-  <div class="eyebrow">Patient spotlight</div>
-  <h2>A patient picked this clinic for its website.</h2>
-  <div class="spot">
+<section class="sec" id="spotlight">
+  <div class="wrap">
+    <div class="eyebrow">Patient spotlight</div>
+    <h2>A patient picked this clinic for its website.</h2>
+  </div>
+  <div class="bleed"><div class="spot">
     <div>
       <div class="k">${esc(spot.name)}</div>
       <h3>Boutique vein care, built to feel like one.</h3>
@@ -60,7 +62,7 @@ ${spots.length ? `<section class="sec wrap" id="client-spotlights">
       <div class="row"><button class="btn" data-open="veinity" type="button">Open the case study</button><a class="btn ghost" href="https://${spot.domain}" target="_blank" rel="noopener">${esc(spot.domain)} ↗</a></div>
     </div>
     <div class="stage sstage tilt"><div class="rig duo">${duo(spot, true)}</div></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="sec wrap">
