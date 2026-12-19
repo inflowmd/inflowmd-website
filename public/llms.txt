@@ -4,15 +4,15 @@
 
 ## Pages
 
-- [Homepage](https://inflowmd.vercel.app): Overview of InflowMD's AI-powered marketing services for medical practices.
-- [Healthcare SEO & AI Visibility](https://inflowmd.vercel.app/services/seo): SEO and AI visibility services to help medical practices rank on Google and get found by AI assistants.
-- [Medical Website Design](https://inflowmd.vercel.app/services/web-design): High-converting, mobile-first website design for healthcare practices with ADA compliance and HIPAA-aware forms.
-- [Google Ads for Doctors](https://inflowmd.vercel.app/services/google-ads): AI-optimized pay-per-click campaigns that drive qualified patient leads for medical practices.
-- [Local Presence Management](https://inflowmd.vercel.app/services/local-presence): Local SEO, Google Maps optimization, and directory management across 60+ platforms.
-- [Reputation Management](https://inflowmd.vercel.app/services/reputation-management): Online review monitoring, generation, and sentiment analysis for healthcare providers.
-- [Reporting & Analytics](https://inflowmd.vercel.app/services/reporting): AI-powered dashboards, call tracking, and lead attribution for medical marketing.
-- [Pricing](https://inflowmd.vercel.app/pricing): Transparent pricing plans starting at $350/mo for medical practice marketing.
-- [Get Started](https://inflowmd.vercel.app/get-started): Book a free 15-minute strategy call and get a free AI audit of your practice's online presence.
+- [Homepage](https://www.inflowmd.com): Overview of InflowMD's AI-powered marketing services for medical practices.
+- [Healthcare SEO & AI Visibility](https://www.inflowmd.com/services/seo): SEO and AI visibility services to help medical practices rank on Google and get found by AI assistants.
+- [Medical Website Design](https://www.inflowmd.com/services/web-design): High-converting, mobile-first website design for healthcare practices with ADA compliance and HIPAA-aware forms.
+- [Google Ads for Doctors](https://www.inflowmd.com/services/google-ads): AI-optimized pay-per-click campaigns that drive qualified patient leads for medical practices.
+- [Local Presence Management](https://www.inflowmd.com/services/local-presence): Local SEO, Google Maps optimization, and directory management across 60+ platforms.
+- [Reputation Management](https://www.inflowmd.com/services/reputation-management): Online review monitoring, generation, and sentiment analysis for healthcare providers.
+- [Reporting & Analytics](https://www.inflowmd.com/services/reporting): AI-powered dashboards, call tracking, and lead attribution for medical marketing.
+- [Pricing](https://www.inflowmd.com/pricing): Transparent pricing plans starting at $350/mo for medical practice marketing.
+- [Get Started](https://www.inflowmd.com/get-started): Book a free 15-minute strategy call and get a free AI audit of your practice's online presence.
 
 ## Key Information
 

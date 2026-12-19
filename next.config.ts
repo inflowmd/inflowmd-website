@@ -11,6 +11,23 @@ const nextConfig: NextConfig = {
      */
     inlineCss: true,
   },
+  async redirects() {
+    // The Vercel production aliases served the full site, so search engines and
+    // AI crawlers picked them up. Send every request on those hosts to the real
+    // domain, same path, permanently (308). Only these exact hosts are matched,
+    // so per-deployment preview URLs keep working.
+    const vercelHosts = [
+      "inflowmd.vercel.app",
+      "inflowmd-inflow-md.vercel.app",
+      "inflowmd-git-main-inflow-md.vercel.app",
+    ];
+    return vercelHosts.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.inflowmd.com/:path*",
+      permanent: true,
+    }));
+  },
   async rewrites() {
     return [
       // Plan builder preview (Dec 2026): unlisted, direct link only. The page

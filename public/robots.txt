@@ -5,4 +5,4 @@ Disallow: /tasks/
 Disallow: /onboarding
 Disallow: /why-nextjs
 
-Sitemap: https://inflowmd.vercel.app/sitemap.xml
+Sitemap: https://www.inflowmd.com/sitemap.xml
